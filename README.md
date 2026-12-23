@@ -62,7 +62,7 @@ After setup:
 3. Verify HTTPS is enabled (green padlock in browser)
 
 ## Local Development
-Simply open `index.html` in a web browser or use a local server:
+Use a local server. The 3D kiosk and demo do not load when a file is opened directly:
 
 ```bash
 # Using Python
@@ -77,12 +77,23 @@ Then visit `http://localhost:8000`
 ## Repository Structure
 ```
 prinkii-website/
-├── index.html          # Main website file
-├── CNAME               # Custom domain configuration
-└── README.md           # This file
+├── index.html, about.html, download.html, demo.html, 404.html
+├── privacy-policy.html, terms-of-use.html
+├── assets/
+│   ├── site.css        # All styling
+│   ├── site.js         # Navigation, scroll effects, contact form
+│   ├── kiosk3d.js      # 3D kiosk model and drag-to-rotate viewer
+│   ├── screens.js      # Phone and kiosk screen drawings
+│   ├── steps.js        # Animated screens in "How it works"
+│   └── demo.js         # "Try Kiosk" demo: person, timeline, camera
+├── images/
+├── robots.txt, sitemap.xml, site.webmanifest
+└── CNAME               # Custom domain configuration
 ```
 
 ## Notes
+- When you add a page, add it to `sitemap.xml` and give it its own title, description and canonical link
+- The FAQ appears twice in `index.html`: on the page and in the JSON-LD block in `<head>`. Keep them the same
 - The CNAME file must be in the root directory for custom domain to work
 - GitHub Pages serves static files only (HTML, CSS, JavaScript, images)
 - Changes pushed to the main branch will automatically deploy to the live site

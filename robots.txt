@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prinkii.com/sitemap.xml

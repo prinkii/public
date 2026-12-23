@@ -1,1371 +1,523 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Prinkii - Self-Service Printing Made Simple | Print Anywhere, Anytime</title>
-    <meta name="description" content="Prinkii is your smart self-service printing solution. Scan QR codes, upload documents from your mobile, and print instantly at kiosks near you. Fast, secure, and affordable printing.">
-    <meta name="keywords" content="self-service printing, mobile printing, print kiosk, document printing, instant printing, Prinkii app">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://prinkii.com/">
-    <meta property="og:title" content="Prinkii - Self-Service Printing Made Simple">
-    <meta property="og:description" content="Print anywhere, anytime with Prinkii's smart self-service printing kiosks. Upload from mobile, select settings, and print instantly.">
-    <meta property="og:image" content="https://prinkii.com/images/front.png">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://prinkii.com/">
-    <meta property="twitter:title" content="Prinkii - Self-Service Printing Made Simple">
-    <meta property="twitter:description" content="Print anywhere, anytime with Prinkii's smart self-service printing kiosks.">
-    <meta property="twitter:image" content="https://prinkii.com/images/front.png">
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>PrinKii | Self-Service Printing Kiosk - Print From Phone</title>
+    <meta name="description" content="Print documents from your phone at a PrinKii self-service printing kiosk. Upload, scan the QR code, pay and collect your prints. No queue, open 24x7.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://prinkii.com/">
-    <link rel="icon" type="image/x-icon" href="images/favicon.png">
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&family=Sora:wght@400;600;700&display=swap"
-        rel="stylesheet">
-    <script src="https://unpkg.com/webgl-shader-element@0.1.1/dist/webgl-shader-element.bundled.js"
-        type="module"></script>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "tertiary-fixed": "#e3e1eb",
-                        "surface-container-lowest": "#ffffff",
-                        "on-tertiary": "#ffffff",
-                        "primary": "#005bb1",
-                        "on-primary": "#ffffff",
-                        "secondary-fixed-dim": "#c8c5ca",
-                        "surface-dim": "#d9dadc",
-                        "secondary-container": "#e4e1e6",
-                        "on-surface-variant": "#414753",
-                        "background": "#f8f9fb",
-                        "inverse-surface": "#2e3132",
-                        "on-tertiary-container": "#fffbff",
-                        "on-primary-container": "#fefcff",
-                        "on-primary-fixed-variant": "#00468b",
-                        "error": "#ba1a1a",
-                        "on-surface": "#191c1e",
-                        "surface-tint": "#005db6",
-                        "outline": "#717785",
-                        "error-container": "#ffdad6",
-                        "on-secondary-container": "#656467",
-                        "surface": "#f8f9fb",
-                        "surface-container-low": "#f2f4f6",
-                        "outline-variant": "#c1c6d5",
-                        "on-error": "#ffffff",
-                        "primary-fixed": "#d6e3ff",
-                        "surface-container-highest": "#e1e2e4",
-                        "on-background": "#191c1e",
-                        "primary-fixed-dim": "#a9c7ff",
-                        "secondary-fixed": "#e4e1e6",
-                        "tertiary-container": "#74747c",
-                        "secondary": "#5f5e61",
-                        "surface-container-high": "#e7e8ea",
-                        "surface-container": "#edeef0",
-                        "on-primary-fixed": "#001b3d",
-                        "on-tertiary-fixed": "#1a1b22",
-                        "on-error-container": "#93000a",
-                        "on-tertiary-fixed-variant": "#46464e",
-                        "tertiary": "#5b5b63",
-                        "surface-bright": "#f8f9fb",
-                        "on-secondary": "#ffffff",
-                        "on-secondary-fixed": "#1b1b1e",
-                        "inverse-primary": "#a9c7ff",
-                        "surface-variant": "#e1e2e4",
-                        "primary-container": "#0073de",
-                        "inverse-on-surface": "#f0f1f3",
-                        "on-secondary-fixed-variant": "#47464a",
-                        "tertiary-fixed-dim": "#c7c5ce"
-                    },
-                    borderRadius: {
-                        "sm": "0.25rem",
-                        "DEFAULT": "0.5rem",
-                        "md": "0.75rem",
-                        "lg": "1rem",
-                        "xl": "1.5rem",
-                        "full": "9999px"
-                    },
-                    spacing: {
-                        "md": "24px",
-                        "xs": "4px",
-                        "lg": "48px",
-                        "gutter": "24px",
-                        "sm": "12px",
-                        "container-max": "1280px",
-                        "margin-mobile": "16px",
-                        "base": "8px",
-                        "xl": "80px"
-                    },
-                    fontFamily: {
-                        "display-lg-mobile": ["Plus Jakarta Sans"],
-                        "headline-lg": ["Plus Jakarta Sans"],
-                        "display-lg": ["Plus Jakarta Sans"],
-                        "label-sm": ["Inter"],
-                        "label-md": ["Inter"],
-                        "headline-md": ["Plus Jakarta Sans"],
-                        "body-lg": ["Inter"],
-                        "body-md": ["Inter"]
-                    },
-                    fontSize: {
-                        "display-lg-mobile": ["32px", { lineHeight: "38px", letterSpacing: "-0.03em", fontWeight: "800" }],
-                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
-                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.04em", fontWeight: "800" }],
-                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }],
-                        "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }],
-                        "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "700" }],
-                        "body-lg": ["18px", { lineHeight: "28px", letterSpacing: "0em", fontWeight: "400" }],
-                        "body-md": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }]
-                    }
-                }
-            }
-        }
+    <meta name="author" content="PrinKii">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PrinKii">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://prinkii.com/">
+    <meta property="og:title" content="PrinKii | Self-Service Printing Kiosk - Print From Phone">
+    <meta property="og:description" content="Print documents from your phone at a PrinKii self-service printing kiosk. Upload, scan the QR code, pay and collect your prints. No queue, open 24x7.">
+    <meta property="og:image" content="https://prinkii.com/images/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PrinKii self-service printing kiosk">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PrinKii | Self-Service Printing Kiosk - Print From Phone">
+    <meta name="twitter:description" content="Print documents from your phone at a PrinKii self-service printing kiosk. Upload, scan the QR code, pay and collect your prints. No queue, open 24x7.">
+    <meta name="twitter:image" content="https://prinkii.com/images/og-image.jpg">
+    <meta name="twitter:image:alt" content="PrinKii self-service printing kiosk">
+    <meta name="apple-itunes-app" content="app-id=6761540998">
+    <meta name="theme-color" content="#06070c">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/icon-96.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://prinkii.com/#organization",
+   "name": "PrinKii",
+   "alternateName": "Prinkii",
+   "legalName": "ADANA SOLUTIONS PRIVATE LIMITED",
+   "url": "https://prinkii.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://prinkii.com/images/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "image": "https://prinkii.com/images/og-image.jpg",
+   "email": "contact@prinkii.com",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "contact@prinkii.com"
+   },
+   "sameAs": [
+    "https://www.instagram.com/prinkii.kiosk/",
+    "https://apps.apple.com/in/app/prinkii/id6761540998",
+    "https://play.google.com/store/apps/details?id=com.prinkii.mobile"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://prinkii.com/#website",
+   "url": "https://prinkii.com/",
+   "name": "PrinKii",
+   "alternateName": [
+    "Prinkii",
+    "PrinKii Kiosk"
+   ],
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://prinkii.com/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://prinkii.com/#webpage",
+   "url": "https://prinkii.com/",
+   "name": "PrinKii | Self-Service Printing Kiosk - Print From Phone",
+   "description": "Print documents from your phone at a PrinKii self-service printing kiosk. Upload, scan the QR code, pay and collect your prints. No queue, open 24x7.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://prinkii.com/#website"
+   },
+   "about": {
+    "@id": "https://prinkii.com/#organization"
+   },
+   "primaryImageOfPage": "https://prinkii.com/images/og-image.jpg"
+  },
+  {
+   "@type": "Service",
+   "name": "Self-service document printing",
+   "serviceType": "Self-service printing kiosk",
+   "provider": {
+    "@id": "https://prinkii.com/#organization"
+   },
+   "url": "https://prinkii.com/",
+   "description": "Print documents from your phone at a PrinKii self-service printing kiosk. Upload, scan the QR code, pay and collect your prints. No queue, open 24x7."
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://prinkii.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is PrinKii?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PrinKii is a self-service printing kiosk that you use from your phone. You upload a document, scan the QR code on the kiosk, choose your settings, pay and collect your pages from the tray."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I print from my phone at a PrinKii kiosk?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the PrinKii app or web app and upload your document. At the kiosk, scan the QR code on its screen, choose colour mode, pages and copies, then pay. Your print comes out at the kiosk."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to install an app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The PrinKii app is available for Android and iPhone, and you can also use the web app in your browser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can I pay for my prints?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can pay for a single print job, or recharge your PrinKii wallet once and use the balance for many print jobs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I choose colour printing and the number of copies?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You choose the colour mode, pages and number of copies on your phone before you print."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to my documents after printing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Uploaded documents are deleted automatically within 24 hours after printing, or after 7 days if they are not printed. The Privacy Policy has the full details."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can I get a PrinKii kiosk at my location?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Send us a message through the contact form or email contact@prinkii.com, and our team will get back to you."
+     }
+    }
+   ]
+  }
+ ]
+}
     </script>
-    <style>
-        .fade-up {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(229, 231, 235, 0.5);
-        }
-
-        @keyframes highlightSeq {
-
-            0%,
-            100% {
-                opacity: 0.4;
-                transform: scale(1);
-            }
-
-            5%,
-            15% {
-                opacity: 1;
-                transform: scale(1.05);
-            }
-
-            20% {
-                opacity: 0.4;
-                transform: scale(1);
-            }
-        }
-
-        @keyframes scrollMarquee {
-            0% {
-                transform: translateX(0);
-            }
-
-            100% {
-                transform: translateX(calc(-50% - 16px));
-            }
-        }
-
-        .feature-marquee {
-            animation: scrollMarquee 25s linear infinite;
-            display: flex;
-            width: max-content;
-        }
-
-        .feature-item {
-            opacity: 0.5;
-            transition: opacity 0.3s ease;
-        }
-
-        .feature-marquee:hover .feature-marquee {
-            animation-play-state: paused;
-        }
-
-        /* Sequence animation for items */
-        .seq-1 {
-            animation: highlightSeq 12s infinite 0s;
-        }
-
-        .seq-2 {
-            animation: highlightSeq 12s infinite 2s;
-        }
-
-        .seq-3 {
-            animation: highlightSeq 12s infinite 4s;
-        }
-
-        .seq-4 {
-            animation: highlightSeq 12s infinite 6s;
-        }
-
-        .seq-5 {
-            animation: highlightSeq 12s infinite 8s;
-        }
-
-        .seq-6 {
-            animation: highlightSeq 12s infinite 10s;
-        }
-
-        /* Timeline connector pulse */
-        @keyframes pulse-line {
-
-            0%,
-            100% {
-                opacity: 0.3;
-            }
-
-            50% {
-                opacity: 0.8;
-            }
-        }
-
-        .timeline-line {
-            animation: pulse-line 3s ease-in-out infinite;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .feature-marquee {
-                animation: none !important;
-                transform: none !important;
-                width: auto;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .feature-item,
-            .seq-1,
-            .seq-2,
-            .seq-3,
-            .seq-4,
-            .seq-5,
-            .seq-6 {
-                animation: none !important;
-                opacity: 0.8;
-                transform: none !important;
-            }
-
-            .duplicate-features {
-                display: none;
-            }
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Sora:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="assets/site.css">
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+    </script>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+    <link rel="modulepreload" href="assets/screens.js">
+    <link rel="modulepreload" href="assets/kiosk3d.js">
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="assets/site.js" defer></script>
+    <script type="module" src="assets/steps.js"></script>
 </head>
 
-<body class="bg-surface text-on-surface font-body-md antialiased overflow-x-hidden">
-    <nav
-        class="fixed top-0 left-0 w-full z-50 bg-surface/90 dark:bg-surface-container-highest/90 backdrop-blur-md border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none">
-        <div class="flex justify-between items-center h-24 px-gutter max-w-container-max mx-auto">
-            <a class="flex items-center gap-2" href="index.html">
-                <img alt="Prinkii Logo" class="h-10 md:h-12 w-auto" src="images/Long1.png">
-            </a>
-            <div class="hidden md:flex gap-lg items-center">
-                <a class="font-label-md text-[16px] font-medium text-on-surface-variant dark:text-surface-variant hover:text-primary hover:[text-shadow:0_0_12px_rgba(10,115,232,0.8)] transition-all duration-300"
-                    href="about.html">About</a>
-                <a class="font-label-md text-[16px] font-medium text-on-surface-variant dark:text-surface-variant hover:text-primary hover:[text-shadow:0_0_12px_rgba(10,115,232,0.8)] transition-all duration-300"
-                    href="index.html#how-it-works">How it works</a>
-                <a class="font-label-md text-[16px] font-medium text-on-surface-variant dark:text-surface-variant hover:text-primary hover:[text-shadow:0_0_12px_rgba(10,115,232,0.8)] transition-all duration-300"
-                    href="index.html#product-showcase">Features</a>
-                <a class="font-label-md text-[16px] font-medium text-on-surface-variant dark:text-surface-variant hover:text-primary hover:[text-shadow:0_0_12px_rgba(10,115,232,0.8)] transition-all duration-300"
-                    href="download.html">Download App</a>
-                <a class="font-label-md text-[16px] font-medium text-on-surface-variant dark:text-surface-variant hover:text-primary hover:[text-shadow:0_0_12px_rgba(10,115,232,0.8)] transition-all duration-300"
-                    href="index.html#contact">Contact</a>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="nav">
+        <div class="wrap">
+            <nav class="nav-bar" aria-label="Main">
+                <a class="logo" href="./"><img src="images/logo-light.webp" width="520" height="128" alt="Prinkii Logo"></a>
+                <div class="nav-links">
+                <span class="nav-pill" aria-hidden="true"></span>
+                <a href="about.html">About</a>
+                <a href="#how-it-works" data-spy="how-it-works">How it works</a>
+                <a href="#product-showcase" data-spy="product-showcase">Features</a>
+                <a class="nav-new" href="demo.html">Try Kiosk</a>
+                <a href="download.html">Download App</a>
+                <a href="#contact" data-spy="contact">Contact</a>
+                </div>
+                <a class="btn btn-primary" href="download.html">Get Prinkii<svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <button id="mobile-menu-btn" class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+            </nav>
+            <div id="mobile-menu" class="mobile-menu">
+                <a href="about.html">About</a>
+                <a href="#how-it-works" data-spy="how-it-works">How it works</a>
+                <a href="#product-showcase" data-spy="product-showcase">Features</a>
+                <a class="nav-new" href="demo.html">Try Kiosk</a>
+                <a href="download.html">Download App</a>
+                <a href="#contact" data-spy="contact">Contact</a>
+                <a class="btn btn-primary" href="download.html">Get Prinkii<svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
-            <a class="hidden md:inline-flex items-center justify-center bg-primary text-white font-label-md text-[16px] px-6 py-3 rounded-full hover:bg-primary-container/90 transition-all duration-300 scale-95 active:scale-90 font-bold"
-               style="background-color: rgb(8, 120, 232);">
-                Get Prinkii →
-            </a>
-            <button id="mobile-menu-btn" class="md:hidden text-on-surface" aria-label="Toggle navigation">
-                <span class="material-symbols-outlined text-[32px]">menu</span>
-            </button>
         </div>
-        <!-- Mobile menu overlay -->
-        <div id="mobile-menu"
-            class="hidden md:hidden bg-surface border-b border-outline-variant px-gutter py-4 space-y-3">
-            <a class="block font-label-md text-[16px] font-medium text-on-surface hover:text-primary hover:[text-shadow:0_0_12px_rgba(10,115,232,0.8)] transition-all duration-300"
-                href="about.html">About</a>
-            <a class="block font-label-md text-[16px] font-medium text-on-surface hover:text-primary hover:[text-shadow:0_0_12px_rgba(10,115,232,0.8)] transition-all duration-300"
-                href="index.html#how-it-works">How it works</a>
-            <a class="block font-label-md text-[16px] font-medium text-on-surface hover:text-primary hover:[text-shadow:0_0_12px_rgba(10,115,232,0.8)] transition-all duration-300"
-                href="index.html#product-showcase">Features</a>
-            <a class="block font-label-md text-[16px] font-medium text-on-surface hover:text-primary hover:[text-shadow:0_0_12px_rgba(10,115,232,0.8)] transition-all duration-300"
-                href="download.html">Download App</a>
-            <a class="block font-label-md text-[16px] font-medium text-on-surface hover:text-primary hover:[text-shadow:0_0_12px_rgba(10,115,232,0.8)] transition-all duration-300"
-                href="index.html#contact">Contact</a>
+    </header>
+
+    <main id="main">
+
+<section class="hero dark">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="gridlines" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <span class="badge hero-enter"><span class="dot"></span>Self-service printing kiosk</span>
+            <h1>
+                <span class="line"><span>The Print <span class="grad">Kiosk.</span></span></span>
+                <span class="line"><span><em>Print</em> <span class="rotator serif" data-words="instantly.,securely.,anytime.,anything."><b class="on">smarter.</b></span></span></span>
+            </h1>
+            <p class="lead hero-enter">Skip the queues, upload from your phone, configure your print and collect it instantly. PrinKii makes self-service printing simple.</p>
+            <div class="btn-row hero-enter">
+                <a class="btn btn-primary" href="download.html">Get PrinKii<svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn btn-ghost" href="demo.html">Try the kiosk demo</a>
+            </div>
         </div>
-    </nav>
-    <main class="pt-24 md:pt-32" style="background-color: #f8f9fb;">
-        <!-- Hero Section -->
-        <section class="relative overflow-hidden" style="background-color: #f8f9fb;">
-            <!-- STITCH_THREEJS_START:ANIMATION_10 -->
-            <div class="absolute top-0 left-0 right-0 w-full bg-transparent overflow-hidden"
-                style="height: 78%; display:block;">
-                <script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
-                <div id="threejs-container-ANIMATION_10" style="width:100%;height:100%"></div>
-                <script>
-                        (function () {
-                            const container = document.getElementById('threejs-container-ANIMATION_10');
-                            const width = container.clientWidth || window.innerWidth;
-                            const height = container.clientHeight || window.innerHeight;
-
-                            const scene = new THREE.Scene();
-
-                            const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
-                            camera.position.set(0, 0, 20);
-
-                            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-                            renderer.setSize(width, height);
-                            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-                            container.appendChild(renderer.domElement);
-
-                            const primaryColor = new THREE.Color(0x0a73e8);
-
-                            // 1. BACKGROUND LINE ANIMATION & NODES
-                            const curves = [];
-                            const nodes = [];
-
-                            const pathDefs = [
-                                // Left clustered curves
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-55, 20, -10), new THREE.Vector3(-30, 0, -8), new THREE.Vector3(-25, 25, -12), new THREE.Vector3(-20, -50, -10)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-55, -15, -12), new THREE.Vector3(-25, -25, -6), new THREE.Vector3(-20, 15, -8), new THREE.Vector3(-15, 55, -15)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-35, 55, -5), new THREE.Vector3(-20, 30, -5), new THREE.Vector3(-15, -20, -8), new THREE.Vector3(-55, -25, -10)),
-                                // Right clustered curves
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(55, 10, -12), new THREE.Vector3(28, 5, -5), new THREE.Vector3(20, -15, -15), new THREE.Vector3(25, 50, -8)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(55, -18, -6), new THREE.Vector3(28, -25, -10), new THREE.Vector3(18, 5, -12), new THREE.Vector3(20, -50, -5)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(38, 55, -8), new THREE.Vector3(25, 20, -12), new THREE.Vector3(12, -30, -5), new THREE.Vector3(55, -15, -10)),
-                                // Top/Bottom boundary sweeps (avoiding center)
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-45, -25, -15), new THREE.Vector3(-15, -35, -10), new THREE.Vector3(15, -35, -10), new THREE.Vector3(45, -25, -15)),
-                                // Sweeping curve above text and image
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-45, 22, -10), new THREE.Vector3(-15, 18, -8), new THREE.Vector3(15, 26, -10), new THREE.Vector3(45, 20, -12)),
-                                // Middle gap curves (between text and machine, and low bottom)
-                                // Strongly curved vertical line so it's not just straight
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(5, 45, -10), new THREE.Vector3(-20, 15, -5), new THREE.Vector3(25, -15, -8), new THREE.Vector3(-5, -45, -10)),
-                                // Horizontal bottom line spanning end-to-end (-55 to 55)
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-55, -28, -12), new THREE.Vector3(-15, -15, -6), new THREE.Vector3(15, -35, -8), new THREE.Vector3(55, -25, -10)),
-                                // Complex horizontal lines passing through the middle
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-55, 5, -12), new THREE.Vector3(-15, -20, -5), new THREE.Vector3(15, 25, -8), new THREE.Vector3(55, -10, -10)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-55, -5, -8), new THREE.Vector3(-20, 20, -10), new THREE.Vector3(20, -25, -6), new THREE.Vector3(55, 10, -12)),
-                                // Vertical curve right of the machine
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(42, 35, -10), new THREE.Vector3(37, 10, -5), new THREE.Vector3(47, -10, -8), new THREE.Vector3(38, -35, -10)),
-                                // Additional Left clustered curves
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-55, -5, -8), new THREE.Vector3(-35, 10, -6), new THREE.Vector3(-25, -15, -10), new THREE.Vector3(-15, 50, -12)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-55, -30, -10), new THREE.Vector3(-30, -10, -5), new THREE.Vector3(-20, -25, -8), new THREE.Vector3(-20, -50, -15)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-55, 15, -12), new THREE.Vector3(-40, 35, -8), new THREE.Vector3(-30, 5, -10), new THREE.Vector3(-25, 50, -15)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(-55, 5, -5), new THREE.Vector3(-38, -15, -10), new THREE.Vector3(-28, 15, -8), new THREE.Vector3(-18, -50, -12)),
-                                // Additional Right clustered curves
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(55, 8, -10), new THREE.Vector3(33, -12, -8), new THREE.Vector3(22, 18, -12), new THREE.Vector3(25, -50, -6)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(55, -22, -8), new THREE.Vector3(38, 15, -12), new THREE.Vector3(25, -5, -6), new THREE.Vector3(18, 50, -10)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(55, 28, -6), new THREE.Vector3(35, -5, -10), new THREE.Vector3(28, 25, -8), new THREE.Vector3(30, 50, -12)),
-                                new THREE.CubicBezierCurve3(new THREE.Vector3(55, -12, -12), new THREE.Vector3(32, 22, -6), new THREE.Vector3(20, -18, -10), new THREE.Vector3(25, -50, -8))
-                            ];
-
-                            pathDefs.forEach((curve) => {
-                                // Use TubeGeometry instead of Line for ultra-smooth, premium rendering
-                                const curveGeometry = new THREE.TubeGeometry(curve, 150, 0.03, 8, false);
-                                const curveMaterial = new THREE.MeshBasicMaterial({ color: primaryColor, transparent: true, opacity: 0.12, depthWrite: false });
-                                const curveMesh = new THREE.Mesh(curveGeometry, curveMaterial);
-                                scene.add(curveMesh);
-                            });
-
-                            // Exactly 30 moving circular dots distributed randomly across the curves
-                            const numNodes = 30;
-                            const colorBlue = 0x0a73e8;
-                            const colorGray = 0xd0d5dd;
-                            for (let k = 0; k < numNodes; k++) {
-                                const nodeGeo = new THREE.SphereGeometry(0.18, 32, 32);
-                                const isGray = Math.random() > 0.5;
-                                const nodeMat = new THREE.MeshBasicMaterial({
-                                    color: isGray ? colorGray : colorBlue,
-                                    transparent: true, opacity: isGray ? 0.9 : 0.6,
-                                    depthWrite: false
-                                });
-                                const node = new THREE.Mesh(nodeGeo, nodeMat);
-                                scene.add(node);
-
-                                const randomCurve = pathDefs[Math.floor(Math.random() * pathDefs.length)];
-                                nodes.push({ mesh: node, curve: randomCurve, offset: Math.random(), speed: 0.006 + Math.random() * 0.004 });
-                            }
-
-
-                            // Animation loop
-                            const clock = new THREE.Clock();
-                            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-                            window.addEventListener('resize', () => {
-                                const w = container.clientWidth || window.innerWidth;
-                                const h = container.clientHeight || window.innerHeight;
-                                renderer.setSize(w, h);
-                                camera.aspect = w / h;
-                                camera.updateProjectionMatrix();
-                            });
-
-                            const animate = () => {
-                                requestAnimationFrame(animate);
-                                const delta = clock.getDelta();
-                                const time = clock.getElapsedTime();
-
-                                if (!prefersReducedMotion) {
-                                    // Gently breathe/rotate the entire curve scene
-                                    scene.rotation.y = Math.sin(time * 0.2) * 0.08;
-                                    scene.rotation.x = Math.cos(time * 0.15) * 0.05;
-
-                                    camera.lookAt(scene.position);
-
-                                    nodes.forEach(n => {
-                                        n.offset += n.speed * delta;
-                                        if (n.offset > 1) n.offset = 0;
-                                        const pos = n.curve.getPoint(n.offset);
-                                        n.mesh.position.copy(pos);
-                                    });
-                                }
-
-                                renderer.render(scene, camera);
-                            };
-
-                            animate();
-                        })();
-                </script>
+        <div class="viewer viewer-hero" data-viewer data-fallback="images/kiosk-angle.webp" data-alt="PrinKii self-service printing kiosk">
+                <noscript><img src="images/kiosk-angle.webp" alt="PrinKii self-service printing kiosk"></noscript>
+                <span class="drag-hint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12c0-2.500 4-4.500 9-4.500s9 2 9 4.500-4 4.500-9 4.500"/><path d="m14.500 13.500-3 3 3 3"/></svg>Drag to rotate</span>
             </div>
-            <!-- STITCH_THREEJS_END:ANIMATION_10 -->
+    </div>
+</section>
 
-            <!-- Decorative Horizontal Rectangle -->
-            <div class="absolute w-full bottom-0 z-[5] border-t border-[#e0dcd6]/60 bg-white/20 backdrop-blur-[2px]"
-                style="height: 22%;"></div>
+<div class="ticker">
+<div class="marquee dark">
+    <div class="marquee-track">
+        <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 14v2h2"/></svg>QR Connected</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Phone First</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>Instant Print</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Self Service</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></svg>Secure Print</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Print Anytime</li></ul>
+        <ul aria-hidden="true"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 14v2h2"/></svg>QR Connected</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Phone First</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>Instant Print</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Self Service</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></svg>Secure Print</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Print Anytime</li></ul>
+    </div>
+</div>
+</div>
 
-            <div class="relative z-10 max-w-container-max mx-auto px-gutter py-xl flex flex-col lg:flex-row items-center gap-xl"
-                style="transform: scale(0.90); transform-origin: center;">
-                <div
-                    class="flex flex-col lg:flex-row items-center justify-between gap-lg w-full max-w-container-max mx-auto">
-                    <div class="flex-1 lg:max-w-[50%] space-y-8">
-                        <p class="font-label-sm text-label-sm tracking-widest uppercase font-bold"
-                            style="color: rgba(25,28,30,0.5);">THE SMARTER WAY TO PRINT</p>
-                        <h1 class="font-bold tracking-tighter leading-[0.95]"
-                            style="font-size: clamp(48px, 8vw, 90px); color: #191c1e; min-height: 1em; white-space: nowrap;">
-                            <span id="tw-headline"></span>
-                        </h1>
-                        <p class="font-headline-sm font-bold tracking-tight mb-6"
-                            style="font-size: clamp(32px, 5vw, 48px); color: #0073de; min-height: 1.2em; font-family: 'Sora', sans-serif;">
-                            <span id="tw-subhead"></span><span class="animate-pulse text-[#191c1e]">|</span>
-                        </p>
-                        <p class="font-body-lg text-body-lg max-w-xl leading-relaxed"
-                            style="color: rgba(25,28,30,0.6);">
-                            Skip the queues, upload from your phone, configure your print and collect it instantly.
-                            PrinKii makes self-service printing simple.
-                        </p>
+<section class="section" id="why-prinkii">
+    <div class="wrap">
+        <div class="head reveal">
+            <span class="eyebrow">Why PrinKii</span>
+            <h2>Print faster. Simpler. <em class="grad">No queue.</em></h2>
+            <p class="lead">Everything you need to print faster, simpler, and without the queue.</p>
+        </div>
+        <div class="bento">
+            <article class="card span-4 feature reveal">
+                <div>
+                    <div class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 14H11l-1 7.5L19.5 10H13z"/></svg></div>
+                    <h3>Fast, instant printing from your device.</h3>
+                    <p>Experience the magic of seamless document transfer. Just scan the kiosk, upload your file, and watch it print in seconds.</p>
+                </div>
+                <div class="files dark" style="background:none" aria-hidden="true">
+                    <div class="file"><span class="ico" style="--c:var(--red)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span><b>College_Assignment.pdf</b><small>2.4 MB · 12 pages · Colour</small></span></div>
+                    <div class="file"><span class="ico" style="--c:var(--blue-soft)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span><b>Resume_Final.pdf</b><small>Ready to print</small></span></div>
+                    <div class="file"><span class="ico" style="--c:var(--green)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="m5 18 5-5 3 3 3-3 4 4"/></svg></span><span><b>ID_Scan.jpg</b><small>Ready to print</small></span></div>
+                </div>
+            </article>
+            <article class="card span-2 reveal" style="--d:.12s">
+                <div class="wallet" aria-hidden="true">
+                    <div>PRINKII <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V5.5A1.5 1.5 0 0 0 17.5 4H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><path d="M16 14h.5"/></svg></div>
+                    <div><small>Wallet Balance</small><strong>25<span>.00 Pi</span></strong></div>
+                </div>
+                <h3>Pay Once. Print Anytime.</h3>
+                <p>Recharge your PrinKii wallet once and it deducts instantly whenever you print. Secure, fast, and hassle-free transactions directly from your phone.</p>
+            </article>
+            <article class="card span-2 reveal" style="--d:0s">
+                <div class="tile" style="--c:var(--red)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 1.5M9.5 2.5h5M12 2.5V6"/></svg></div>
+                <h3>No Queues</h3>
+                <p>Walk up, print, and walk away. Fully self-service with zero wait time.</p>
+            </article>
+            <article class="card span-2 reveal" style="--d:0.1s">
+                <div class="tile" style="--c:#d99100"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+                <h3>24/7 Accessible</h3>
+                <p>Access our kiosks at any time, day or night, in high-traffic locations for ultimate convenience.</p>
+            </article>
+            <article class="card span-2 reveal" style="--d:0.2s">
+                <div class="tile" style="--c:#0ca35d"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></div>
+                <h3>Print Your Way</h3>
+                <p>Configure Color mode, pages and copies before printing.</p>
+            </article>
+            <article class="card dark wide reveal">
+                <div class="tile" style="--c:var(--blue-soft)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.500 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <div>
+                    <h3>Secure Print</h3>
+                    <p>Securely print confidential documents with end-to-end encryption and private release codes.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
 
-                        <script>
-                            document.addEventListener("DOMContentLoaded", function () {
-                                const headlineStr = "The Print Kiosk.";
-                                const subheadArr = ["Print Smarter.", "Print Instantly.", "Print Securely.", "Print Anytime.", "Print Anything."];
-
-                                const elHeadline = document.getElementById("tw-headline");
-                                const elSubhead = document.getElementById("tw-subhead");
-
-                                let hIdx = 0;
-
-                                function typeHeadline() {
-                                    if (hIdx < headlineStr.length) {
-                                        let plain = headlineStr.substring(0, Math.min(10, hIdx + 1));
-                                        let blue = hIdx >= 10 ? headlineStr.substring(10, hIdx + 1) : "";
-                                        elHeadline.innerHTML = plain + (blue ? "<span style='color:#0073de;'>" + blue + "</span>" : "");
-                                        hIdx++;
-                                        setTimeout(typeHeadline, 60);
-                                    } else {
-                                        setTimeout(typeSubhead, 400);
-                                    }
-                                }
-
-                                let sIdx = 0;
-                                let charIdx = 0;
-                                let isDeleting = false;
-
-                                function typeSubhead() {
-                                    const currentStr = subheadArr[sIdx];
-
-                                    let displayStr = "";
-                                    if (isDeleting) {
-                                        displayStr = currentStr.substring(0, charIdx - 1);
-                                        charIdx--;
-                                    } else {
-                                        displayStr = currentStr.substring(0, charIdx + 1);
-                                        charIdx++;
-                                    }
-
-                                    if (displayStr.length <= 6) {
-                                        elSubhead.innerHTML = "<span style='color:#0073de; font-family:Sora,sans-serif;'>" + displayStr + "</span>";
-                                    } else {
-                                        let bluePart = displayStr.substring(0, 6);
-                                        let blackPart = displayStr.substring(6);
-                                        elSubhead.innerHTML = "<span style='color:#0073de; font-family:Sora,sans-serif;'>" + bluePart + "</span><span style='color:#191c1e; font-family:Sora,sans-serif; font-style:italic; font-weight:normal;'>" + blackPart + "</span>";
-                                    }
-
-                                    let typeSpeed = isDeleting ? 25 : 60;
-
-                                    if (!isDeleting && charIdx === currentStr.length) {
-                                        typeSpeed = 2000; // Pause when word finishes typing
-                                        isDeleting = true;
-                                    } else if (isDeleting && charIdx === 0) {
-                                        isDeleting = false;
-                                        sIdx = (sIdx + 1) % subheadArr.length;
-                                        typeSpeed = 400; // Pause before typing next word
-                                    }
-
-                                    setTimeout(typeSubhead, typeSpeed);
-                                }
-
-                                // Start sequence
-                                setTimeout(typeHeadline, 300);
-                            });
-                        </script>
-                        <div class="flex flex-wrap gap-4 items-center pt-4">
-                            <a class="inline-flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md px-10 py-4 rounded-full font-bold hover:shadow-lg hover:-translate-y-0.5 transition-all"
-                                href="#" style="background-color: rgb(8, 120, 232);">
-                                Get PrinKii 
-                            </a>
-                            <a class="inline-flex items-center justify-center bg-transparent border border-[#E5E7EB] text-on-surface font-label-md text-label-md px-10 py-4 rounded-full font-semibold hover:bg-surface-container transition-colors"
-                                href="download.html">
-                                Get App
-                            </a>
+<section class="section how" id="how-it-works">
+    <div class="wrap">
+        <div class="head reveal">
+            <span class="eyebrow">How it works</span>
+            <h2>How to print <em class="grad">from your phone</em></h2>
+            <p class="lead">Four simple steps, printed out for you.</p>
+        </div>
+        <div class="feed">
+            <div class="feed-ghost" aria-hidden="true"></div>
+            <div class="feed-sheet">
+                <ol class="jobs">
+                    <li class="job">
+                        <div class="job-copy">
+                            <span class="job-num" aria-hidden="true">1</span>
+                            <h3>Open PrinKii</h3>
+                            <p>Download the app for Android or iPhone, or open the web app in your browser.</p>
                         </div>
-                    </div>
-                    <div class="flex-1 lg:max-w-[50%] flex relative justify-center">
-                        <div class="relative transition-transform duration-700">
-                            <!-- Ground Shadow (Behind Machine) -->
-                            <div
-                                class="absolute bottom-2 left-1/2 -translate-x-1/2 w-[70%] h-8 bg-black/15 blur-xl rounded-[100%] pointer-events-none z-0">
-                            </div>
-                            <div
-                                class="absolute bottom-4 left-1/2 -translate-x-1/2 w-[55%] h-4 bg-black/25 blur-md rounded-[100%] pointer-events-none z-0">
-                            </div>
-
-                            <!-- Mirror Reflection -->
-                            <img aria-hidden="true"
-                                class="absolute left-0 w-full h-auto max-h-[800px] object-contain z-0 pointer-events-none"
-                                style="top: 86%; transform: scaleX(1.1) scaleY(-1.1); opacity: 0.25; mask-image: linear-gradient(to bottom, black 0%, transparent 35%); -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 35%);"
-                                src="images/corner.png">
-
-                            <img alt="Prinkii Kiosk Premium View"
-                                class="relative z-10 w-full h-auto max-h-[800px] object-contain drop-shadow-[0_35px_35px_rgba(0,0,0,0.1)] scale-110"
-                                src="images/corner.png">
+                        <div class="job-view solo" data-seq="0:4" aria-hidden="true"><div class="mini-phone"><canvas data-screen="phone"></canvas></div></div>
+                    </li>
+                    <li class="job">
+                        <div class="job-copy">
+                            <span class="job-num" aria-hidden="true">2</span>
+                            <h3>Upload your document</h3>
+                            <p>Pick the file you want to print and upload it straight from your phone.</p>
                         </div>
+                        <div class="job-view solo" data-seq="1:5" aria-hidden="true"><div class="mini-phone"><canvas data-screen="phone"></canvas></div></div>
+                    </li>
+                    <li class="job">
+                        <div class="job-copy">
+                            <span class="job-num" aria-hidden="true">3</span>
+                            <h3>Scan the kiosk QR code</h3>
+                            <p>Scan the code on the kiosk screen to connect, then choose colour mode, pages and copies.</p>
+                        </div>
+                        <div class="job-view duo" data-seq="2:5,3:5" aria-hidden="true"><div class="mini-kiosk"><canvas data-screen="kiosk"></canvas></div><div class="mini-phone"><canvas data-screen="phone"></canvas></div></div>
+                    </li>
+                    <li class="job">
+                        <div class="job-copy">
+                            <span class="job-num" aria-hidden="true">4</span>
+                            <h3>Pay and collect</h3>
+                            <p>Pay from your phone. Your pages print at the kiosk, ready to take from the tray.</p>
+                        </div>
+                        <div class="job-view duo" data-seq="4:4,5:4,6:4" aria-hidden="true"><div class="mini-kiosk"><canvas data-screen="kiosk"></canvas></div><div class="mini-phone"><canvas data-screen="phone"></canvas></div></div>
+                    </li>
+                </ol>
+                <div class="receipt">
+                    <div>
+                        <h3>Pay per print job</h3>
+                        <p>Pay only for the current print. Best for occasional printing.</p>
                     </div>
+                    <div>
+                        <h3>Recharge your wallet</h3>
+                        <p>Add balance once, print many times. Best for frequent printing.</p>
+                    </div>
+                    <a class="btn btn-primary" href="demo.html">Watch the full demo<svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 </div>
             </div>
+            <div class="printhead" aria-hidden="true"><span class="leds"><i></i><i></i><i></i><i></i></span><span class="printhead-label">Printing step <b>1</b> of 4</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section dark showcase" id="product-showcase">
+    <div class="gridlines" aria-hidden="true"></div>
+    <div class="wrap">
+        <div class="head reveal" style="position:relative">
+            <span class="eyebrow">The machine</span>
+            <h2>Meet <em class="grad">Prinkii.</em></h2>
+            <p class="lead">Engineered for reliability and ease of use in high-traffic environments.</p>
+        </div>
+        <div class="anatomy">
+            <div class="anatomy-col">
+                <button type="button" class="point on reveal" data-point="access" style="--d:0.0s"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>24x7 Accessible</b><span>Walk up at any time, day or night.</span></span></button>
+                <button type="button" class="point reveal" data-point="secure" style="--d:0.12s"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></svg><span><b>Secure Print Release</b><span>Your document prints only when you connect.</span></span></button>
             </div>
-        </section>
-
-        <!-- Trust Strip -->
-        <section class="border-y border-outline-variant bg-surface-container-lowest py-8 overflow-hidden relative">
-            <div
-                class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-surface-container-lowest to-transparent z-10 pointer-events-none">
+            <div class="viewer viewer-machine" data-viewer data-fallback="images/kiosk-front.webp" data-alt="Front view of the PrinKii kiosk">
+                <noscript><img src="images/kiosk-front.webp" alt="Front view of the PrinKii kiosk"></noscript>
+                <button type="button" class="hotspot on" data-point="access" aria-label="24x7 Accessible"></button>
+                <button type="button" class="hotspot" data-point="secure" aria-label="Secure Print Release"></button>
+                <button type="button" class="hotspot" data-point="instant" aria-label="Instant Print"></button>
+                <button type="button" class="hotspot" data-point="wallet" aria-label="Pay Once. Print Many times"></button>
+                <span class="drag-hint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12c0-2.500 4-4.500 9-4.500s9 2 9 4.500-4 4.500-9 4.500"/><path d="m14.500 13.500-3 3 3 3"/></svg>Drag to rotate</span>
             </div>
-            <div
-                class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-surface-container-lowest to-transparent z-10 pointer-events-none">
+            <div class="anatomy-col">
+                <button type="button" class="point reveal" data-point="instant" style="--d:0.0s"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg><span><b>Instant Print</b><span>Collect your pages straight from the tray.</span></span></button>
+                <button type="button" class="point reveal" data-point="wallet" style="--d:0.12s"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V5.5A1.5 1.5 0 0 0 17.5 4H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><path d="M16 14h.5"/></svg><span><b>Pay Once. Print Many times</b><span>Recharge your wallet and reuse it.</span></span></button>
             </div>
-            <div class="feature-marquee gap-12 px-12">
-                <div class="flex items-center gap-3 feature-item seq-1"><span class="material-symbols-outlined"
-                        style="color: rgb(8, 120, 232);">qr_code_scanner</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">QR
-                        Connected</span></div>
-                <div class="flex items-center gap-3 feature-item seq-2 justify-center"><span
-                        class="material-symbols-outlined" style="color: rgb(8, 120, 232);">smartphone</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">Phone
-                        First</span></div>
-                <div class="flex items-center gap-3 feature-item seq-3"><span class="material-symbols-outlined"
-                        style="color: rgb(8, 120, 232);">print</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">Instant
-                        Print</span></div>
-                <div class="flex items-center gap-3 feature-item seq-4"><span class="material-symbols-outlined"
-                        style="color: rgb(8, 120, 232);">person</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">Self
-                        Service</span></div>
-                <div class="flex items-center gap-3 feature-item seq-5"><span class="material-symbols-outlined"
-                        style="color: rgb(8, 120, 232);">lock</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">Secure
-                        Print</span></div>
-                <div class="flex items-center gap-3 feature-item seq-6"><span class="material-symbols-outlined"
-                        style="color: rgb(8, 120, 232);">schedule</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">Print
-                        Anytime</span></div>
-                <!-- Duplicates for marquee loop -->
-                <div class="flex items-center gap-3 feature-item duplicate-features seq-1"><span
-                        class="material-symbols-outlined" style="color: rgb(8, 120, 232);">qr_code_scanner</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">QR
-                        Connected</span></div>
-                <div class="flex items-center gap-3 feature-item duplicate-features seq-2"><span
-                        class="material-symbols-outlined" style="color: rgb(8, 120, 232);">smartphone</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">Phone
-                        First</span></div>
-                <div class="flex items-center gap-3 feature-item duplicate-features seq-3"><span
-                        class="material-symbols-outlined" style="color: rgb(8, 120, 232);">print</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">Instant
-                        Print</span></div>
-                <div class="flex items-center gap-3 feature-item duplicate-features seq-4"><span
-                        class="material-symbols-outlined" style="color: rgb(8, 120, 232);">person</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">Self
-                        Service</span></div>
-                <div class="flex items-center gap-3 feature-item duplicate-features seq-5"><span
-                        class="material-symbols-outlined" style="color: rgb(8, 120, 232);">lock</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">Secure
-                        Print</span></div>
-                <div class="flex items-center gap-3 feature-item duplicate-features seq-6"><span
-                        class="material-symbols-outlined" style="color: rgb(8, 120, 232);">schedule</span><span
-                        class="font-label-md text-label-md font-bold tracking-widest text-on-surface-variant uppercase">Print
-                        Anytime</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section faq" id="faq">
+    <div class="wrap faq-grid">
+        <div class="reveal">
+            <span class="eyebrow">FAQ</span>
+            <h2>Questions, <em class="grad">answered.</em></h2>
+            <p class="lead">The basics of printing at a PrinKii kiosk.</p>
+        </div>
+        <div class="faq-list reveal">
+            <details open>
+                <summary><h3>What is PrinKii?</h3><i aria-hidden="true"></i></summary>
+                <p>PrinKii is a self-service printing kiosk that you use from your phone. You upload a document, scan the QR code on the kiosk, choose your settings, pay and collect your pages from the tray.</p>
+            </details>
+            <details>
+                <summary><h3>How do I print from my phone at a PrinKii kiosk?</h3><i aria-hidden="true"></i></summary>
+                <p>Open the PrinKii app or web app and upload your document. At the kiosk, scan the QR code on its screen, choose colour mode, pages and copies, then pay. Your print comes out at the kiosk.</p>
+            </details>
+            <details>
+                <summary><h3>Do I need to install an app?</h3><i aria-hidden="true"></i></summary>
+                <p>No. The PrinKii app is available for Android and iPhone, and you can also use the web app in your browser.</p>
+            </details>
+            <details>
+                <summary><h3>How can I pay for my prints?</h3><i aria-hidden="true"></i></summary>
+                <p>You can pay for a single print job, or recharge your PrinKii wallet once and use the balance for many print jobs.</p>
+            </details>
+            <details>
+                <summary><h3>Can I choose colour printing and the number of copies?</h3><i aria-hidden="true"></i></summary>
+                <p>Yes. You choose the colour mode, pages and number of copies on your phone before you print.</p>
+            </details>
+            <details>
+                <summary><h3>What happens to my documents after printing?</h3><i aria-hidden="true"></i></summary>
+                <p>Uploaded documents are deleted automatically within 24 hours after printing, or after 7 days if they are not printed. <a href="privacy-policy.html">The Privacy Policy</a> has the full details.</p>
+            </details>
+            <details>
+                <summary><h3>How can I get a PrinKii kiosk at my location?</h3><i aria-hidden="true"></i></summary>
+                <p>Send us a message through the contact form or email <a href="mailto:contact@prinkii.com">contact@prinkii.com</a>, and our team will get back to you.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="wrap contact">
+        <div class="contact-info reveal">
+            <span class="eyebrow">Get in touch</span>
+            <h2>Contact <em class="grad">us.</em></h2>
+            <p class="lead">Have questions or want to bring Prinkii to your location? Send us a message and our team will get back to you shortly.</p>
+            <a class="info" href="mailto:contact@prinkii.com">
+                <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg></span>
+                <span><small>Email Us</small><b>contact@prinkii.com</b></span>
+            </a>
+            <div class="info">
+                <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                <span><small>Company</small><b>ADANA SOLUTIONS PRIVATE LIMITED</b></span>
             </div>
-        </section>
+        </div>
+        <form class="card form reveal" id="contact-form" action="https://formsubmit.co/ajax/contact@prinkii.com" method="POST" style="--d:.12s">
+            <div class="field "><input id="first" name="First Name" type="text" placeholder=" " required autocomplete="given-name"><label for="first">First Name *</label></div>
+            <div class="field "><input id="last" name="Last Name" type="text" placeholder=" " required autocomplete="family-name"><label for="last">Last Name *</label></div>
+            <div class="field full"><input id="email" name="Email" type="email" placeholder=" " required autocomplete="email"><label for="email">Email Address *</label></div>
+            <div class="field full"><input id="city" name="City" type="text" placeholder=" " required autocomplete="address-level2"><label for="city">City *</label></div>
+            <div class="field full"><textarea id="message" name="Message" rows="4" placeholder=" " required></textarea><label for="message">Message / Inquiry *</label></div>
+            <div class="captcha-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.500 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span id="captcha-question">Security check</span></div>
+            <div class="field"><input id="captcha-input" name="captcha-answer" type="number" min="0" max="40" placeholder=" " required><label for="captcha-input">Your answer *</label></div>
+            <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-primary full" id="contact-submit-btn" type="submit">Send Message <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <div class="form-msg full" id="form-msg" role="status" hidden></div>
+        </form>
+    </div>
+</section>
 
-        <!-- How it Works Timeline / Why PrinKii -->
-        <section class="py-xl overflow-hidden" id="why-prinkii" style="background-color: #f8f9fb;">
-            <div class="max-w-container-max mx-auto px-gutter fade-up visible">
-                <div class="text-center mb-16">
-                    <h2 class="text-on-surface mb-4 tracking-tight typewriter-scroll-fx"
-                        style="color: rgb(24, 24, 27); font-size: clamp(48px, 5vw, 60px); font-weight: 800;">Why <span
-                            class="text-primary">PrinKii?</span></h2>
-                    <p class="font-body-lg text-body-lg max-w-2xl mx-auto" style="color: rgb(113, 113, 122);">Everything
-                        you need to print faster, simpler, and without the queue.</p>
-                </div>
-                <!-- Asymmetric Grid Layout -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style="zoom: 0.8;">
-                    <!-- Large Feature Card (Fast Printing) -->
-                    <div
-                        class="md:col-span-2 lg:col-span-2 bg-white rounded-[24px] border border-[#e0dcd6] p-8 shadow-[0_6px_28px_rgba(0,0,0,0.08)] active:scale-[0.99] transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-[0_14px_40px_rgba(0,0,0,0.12)] flex flex-col md:flex-row overflow-hidden relative">
-                        <div class="flex-1 z-10 space-y-4 mb-8 md:mb-0 md:pr-8 flex flex-col justify-center">
-                            <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-2"
-                                style="background-color: rgba(8, 120, 229, 0.1); color: #0878E5;">
-                                <span class="material-symbols-outlined text-[32px]">bolt</span>
-                            </div>
-                            <h3 class="font-headline-lg font-bold" style="color: rgb(24, 24, 27);">Fast, instant
-                                printing from your device.</h3>
-                            <p class="font-body-lg leading-relaxed" style="color: rgb(113, 113, 122);">Experience the
-                                magic of seamless document transfer. Just scan the kiosk, upload your file, and watch it
-                                print in seconds.</p>
-                        </div>
-                        <div class="flex-1 relative flex items-center justify-center min-h-[350px]">
-                            <!-- High-fidelity mobile app UI mockup -->
-                            <div
-                                class="w-[260px] h-[500px] bg-[#1a1a2e] rounded-[32px] border-[8px] border-[#16162a] shadow-2xl relative overflow-hidden flex flex-col absolute top-4 md:top-auto translate-y-4 md:translate-y-12">
-                                <!-- Status Bar -->
-                                <div
-                                    class="px-6 pt-4 pb-2 flex justify-between items-center text-[10px] font-bold text-gray-400">
-                                    <span class="">9:41</span>
-                                    <div class="flex items-center gap-1">
-                                        <span class="material-symbols-outlined text-[12px]">signal_cellular_4_bar</span>
-                                        <span class="material-symbols-outlined text-[12px]">wifi</span>
-                                        <span class="material-symbols-outlined text-[12px]">battery_full</span>
-                                    </div>
-                                </div>
-                                <!-- App Header -->
-                                <div class="pt-2 pb-4 px-4 flex flex-col items-center border-b border-white/10">
-                                    <span class="font-bold text-lg text-white">PrinKii</span>
-                                    <div class="flex items-center gap-1 mt-1">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                        <span
-                                            class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Kiosk
-                                            #PK-204</span>
-                                    </div>
-                                </div>
-                                <!-- App Body -->
-                                <div class="p-4 flex flex-col gap-4 flex-1 bg-[#12122a]">
-                                    <div
-                                        class="bg-blue-500/20 text-blue-400 border border-blue-500/30 px-3 py-1.5 rounded-full text-[10px] font-bold self-start flex items-center gap-1.5">
-                                        <span class="material-symbols-outlined text-[14px] fill-1">check_circle</span>
-                                        Ready to Print
-                                    </div>
-                                    <div class="space-y-3">
-                                        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Active
-                                            Document</p>
-                                        <div class="bg-[#1a1a2e] p-3 rounded-xl border border-white/10 shadow-sm">
-                                            <div class="flex items-center gap-3">
-                                                <div
-                                                    class="w-10 h-10 rounded-lg bg-red-500/20 text-red-400 flex items-center justify-center shrink-0">
-                                                    <span
-                                                        class="material-symbols-outlined text-[24px]">description</span>
-                                                </div>
-                                                <div class="flex-1 overflow-hidden">
-                                                    <p class="text-xs font-bold text-white truncate">
-                                                        College_Assignment.pdf</p>
-                                                    <p class="text-[10px] text-gray-500">2.4 MB • 12 Pages • Color</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="space-y-3 mt-2">
-                                        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Recent
-                                            Files</p>
-                                        <div class="space-y-2">
-                                            <div class="flex items-center gap-3 p-2 rounded-lg">
-                                                <span
-                                                    class="material-symbols-outlined text-gray-500 text-[20px]">article</span>
-                                                <span class="text-xs text-gray-300">Resume_Final.pdf</span>
-                                            </div>
-                                            <div class="flex items-center gap-3 p-2 rounded-lg">
-                                                <span
-                                                    class="material-symbols-outlined text-gray-500 text-[20px]">image</span>
-                                                <span class="text-xs text-gray-300">ID_Scan.jpg</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="mt-auto pt-4 pb-2">
-                                        <button
-                                            class="w-full py-3 rounded-xl font-bold text-white bg-[#0878E5] shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2 text-sm">
-                                            <span class="material-symbols-outlined text-[18px]">add_circle</span>
-                                            Select Document
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Tall Right Card (Pay & Print) -->
-                    <div
-                        class="md:col-span-1 lg:col-span-1 lg:row-span-2 bg-white rounded-[24px] border border-[#e0dcd6] p-8 shadow-[0_6px_28px_rgba(0,0,0,0.08)] active:scale-[0.99] transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-[0_14px_40px_rgba(0,0,0,0.12)] flex flex-col items-center text-center justify-center relative overflow-hidden group">
-                        <!-- Abstract background blur -->
-                        <div
-                            class="absolute top-0 right-0 w-48 h-48 bg-blue-500/5 rounded-full blur-3xl -z-10 translate-x-1/3 -translate-y-1/3">
-                        </div>
-
-                        <!-- Visual Mockup: Digital Wallet Card -->
-                        <div
-                            class="relative w-full max-w-[220px] aspect-[1.58] bg-gradient-to-br from-gray-900 via-[#1a1a2e] to-[#0f0f1a] rounded-2xl p-5 shadow-[0_15px_30px_rgba(0,0,0,0.15)] mb-10 transform -rotate-[8deg] group-hover:-rotate-0 group-hover:scale-105 transition-all duration-500 mx-auto border border-white/10 flex flex-col justify-between overflow-hidden">
-                            <!-- Shine effect -->
-                            <div
-                                class="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out">
-                            </div>
-
-                            <!-- Card Top -->
-                            <div class="flex justify-between items-center relative z-10">
-                                <span class="text-white font-bold text-[10px] tracking-widest uppercase">PrinKii</span>
-                                <span class="material-symbols-outlined text-white/50 text-[18px]">contactless</span>
-                            </div>
-
-                            <!-- Card Balance -->
-                            <div class="text-left relative z-10 mt-auto">
-                                <span
-                                    class="text-gray-400 text-[8px] font-bold tracking-[0.2em] uppercase block mb-0.5">Wallet
-                                    Balance</span>
-                                <div class="flex items-baseline gap-0.5">
-                                    <span class="text-white font-bold text-3xl tracking-tight">25</span>
-                                    <span class="text-gray-400 font-bold text-sm">.00</span>
-                                    <span class="text-gray-400 font-bold text-sm">Pi</span>
-                                </div>
-                            </div>
-
-                            <!-- Decorative background elements inside card -->
-                            <div class="absolute -bottom-8 -right-8 w-24 h-24 bg-blue-500/30 rounded-full blur-xl">
-                            </div>
-                        </div>
-
-                        <!-- Content -->
-                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 relative z-10"
-                            style="background-color: rgba(8, 120, 229, 0.1); color: #0878E5;">
-                            <span class="material-symbols-outlined text-[32px]">account_balance_wallet</span>
-                        </div>
-                        <h3 class="font-headline-md font-bold mb-4 relative z-10" style="color: rgb(24, 24, 27);">Pay
-                            Once. Print Anytime.</h3>
-                        <p class="font-body-md leading-relaxed relative z-10" style="color: rgb(113, 113, 122);">
-                            Recharge your PrinKii wallet once and it deducts instantly whenever you to print. Secure,
-                            fast, and hassle-free transactions directly from your phone.</p>
-                    </div>
-                    <!-- Small Card: No Queues -->
-                    <div
-                        class="bg-white rounded-[24px] border border-[#e0dcd6] p-6 shadow-[0_6px_28px_rgba(0,0,0,0.08)] active:scale-[0.99] transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-[0_14px_40px_rgba(0,0,0,0.12)] flex flex-col justify-center relative overflow-hidden">
-                        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 relative z-10"
-                            style="background-color: rgba(8, 120, 229, 0.05); color: #0878E5;">
-                            <span class="material-symbols-outlined text-[24px]">timer</span>
-                        </div>
-                        <h3 class="font-label-md uppercase tracking-widest font-black mb-2 relative z-10"
-                            style="color: rgb(24, 24, 27);">No Queues</h3>
-                        <p class="font-body-sm relative z-10" style="color: rgb(113, 113, 122);">Walk up, print, and
-                            walk away. Fully self-service with zero wait time.</p>
-                    </div>
-                    <!-- Small Card: 24/7 Accessible -->
-                    <div
-                        class="bg-white rounded-[24px] border border-[#e0dcd6] p-6 shadow-[0_6px_28px_rgba(0,0,0,0.08)] active:scale-[0.99] transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-[0_14px_40px_rgba(0,0,0,0.12)] flex flex-col justify-center relative overflow-hidden">
-                        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 relative z-10"
-                            style="background-color: rgba(8, 120, 229, 0.05); color: #0878E5;">
-                            <span class="material-symbols-outlined text-[24px]">schedule</span>
-                        </div>
-                        <h3 class="font-label-md uppercase tracking-widest font-black mb-2 relative z-10"
-                            style="color: rgb(24, 24, 27);">24/7 Accessible</h3>
-                        <p class="font-body-sm relative z-10" style="color: rgb(113, 113, 122);">Access our kiosks at
-                            any time, day or night, in high-traffic locations for ultimate convenience.</p>
-                    </div>
-                    <!-- Small Card: Secure Print -->
-                    <div
-                        class="md:col-span-2 lg:col-span-2 bg-white rounded-[24px] border border-[#e0dcd6] p-8 shadow-[0_6px_28px_rgba(0,0,0,0.08)] active:scale-[0.99] transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-[0_14px_40px_rgba(0,0,0,0.12)] flex flex-col md:flex-row overflow-hidden relative">
-                        <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 mb-4 md:mb-0 md:mr-6"
-                            style="background-color: rgba(8, 120, 229, 0.05); color: #0878E5;">
-                            <span class="material-symbols-outlined text-[24px]">lock</span>
-                        </div>
-                        <div>
-                            <h3 class="font-label-md uppercase tracking-widest font-black mb-1"
-                                style="color: rgb(24, 24, 27);">Secure Print</h3>
-                            <p class="font-body-sm" style="color: rgb(113, 113, 122);">Securely print confidential
-                                documents with end-to-end encryption and private release codes.</p>
-                        </div>
-                    </div>
-                    <!-- Small Card: Print Your Way -->
-                    <div
-                        class="md:col-span-1 lg:col-span-1 bg-white rounded-[24px] border border-[#e0dcd6] p-6 shadow-[0_6px_28px_rgba(0,0,0,0.08)] active:scale-[0.99] transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-[0_14px_40px_rgba(0,0,0,0.12)] flex flex-col justify-center">
-                        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-                            style="background-color: rgba(8, 120, 229, 0.05); color: #0878E5;">
-                            <span class="material-symbols-outlined text-[24px]">tune</span>
-                        </div>
-                        <h3 class="font-label-md uppercase tracking-widest font-black mb-2"
-                            style="color: rgb(24, 24, 27);">Print Your Way</h3>
-                        <p class="font-body-sm" style="color: rgb(113, 113, 122);">Configure Color mode, pages
-                            and copies before printing.</p>
-                    </div>
-                </div>
+<section class="cta-section">
+    <div class="wrap">
+        <div class="cta dark reveal">
+            <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="gridlines" aria-hidden="true"></div>
+            <h2>Ready to print <em class="grad">without the queue?</em></h2>
+            <p class="lead">Download the Prinkii app today and experience the future of self-service printing.</p>
+            <div class="btn-row" style="justify-content:center">
+                <a class="btn btn-primary" href="download.html">Download Now<svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn btn-ghost" href="https://app.prinkii.com/auth/sign-in" target="_blank" rel="noopener noreferrer">Use Web App</a>
             </div>
-        </section>
-
-        <!-- How Prinkii Works (Visual Timeline) -->
-        <section class="py-xl bg-surface-container-lowest" id="how-it-works">
-            <div class="max-w-container-max mx-auto px-gutter">
-                <div class="text-center mb-16 fade-up">
-                    <h2 class="text-on-surface mb-4 tracking-tight typewriter-scroll-fx"
-                        style="color: rgb(24, 24, 27); font-size: clamp(48px, 5vw, 60px); font-weight: 800;">
-                        How to take <span class="text-primary">print?</span>
-                    </h2>
-                    <p class="font-body-lg text-body-lg max-w-2xl mx-auto" style="color: rgb(113, 113, 122);">
-                        Print in four simple steps.
-                    </p>
-                </div>
-                <div class="relative max-w-4xl mx-auto">
-                    <!-- Vertical connector (desktop) -->
-                    <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 timeline-line"
-                        style="background: linear-gradient(180deg, #0878E5 0%, #c1c6d5 50%, #0878E5 100%);"></div>
-
-                    <div class="space-y-12 md:space-y-0">
-                        <!-- Step 1 -->
-                        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-12 fade-up">
-                            <div class="flex-1 text-center md:text-right">
-                                <span class="font-label-sm text-label-sm text-primary font-bold tracking-widest">STEP 01</span>
-                                <h3 class="font-headline-md text-headline-md text-on-surface mt-2 mb-2">Download app or visit our web</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Get started by downloading the PrinKii app or visiting our web platform.</p>
-                            </div>
-                            <div class="relative z-10 w-16 h-16 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/20 shrink-0 transform transition-transform duration-500 hover:scale-110">
-                                <span class="material-symbols-outlined text-on-primary text-[28px]">install_mobile</span>
-                            </div>
-                            <div class="flex-1 hidden md:block"></div>
-                        </div>
-                        <!-- Step 2 -->
-                        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-12 fade-up md:pt-12">
-                            <div class="flex-1 hidden md:block"></div>
-                            <div class="relative z-10 w-16 h-16 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/20 shrink-0 transform transition-transform duration-500 hover:scale-110">
-                                <span class="material-symbols-outlined text-on-primary text-[28px]">cloud_upload</span>
-                            </div>
-                            <div class="flex-1 text-center md:text-left">
-                                <span class="font-label-sm text-label-sm text-primary font-bold tracking-widest">STEP 02</span>
-                                <h3 class="font-headline-md text-headline-md text-on-surface mt-2 mb-2">Upload docs</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Select and upload the documents you need to print directly from your device.</p>
-                            </div>
-                        </div>
-                        <!-- Step 3 -->
-                        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-12 fade-up md:pt-12">
-                            <div class="flex-1 text-center md:text-right">
-                                <span class="font-label-sm text-label-sm text-primary font-bold tracking-widest">STEP 03</span>
-                                <h3 class="font-headline-md text-headline-md text-on-surface mt-2 mb-2">Scan QR and configure</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Walk up to a PrinKii kiosk, scan the QR code to connect, and choose your print settings.</p>
-                            </div>
-                            <div class="relative z-10 w-16 h-16 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/20 shrink-0 transform transition-transform duration-500 hover:scale-110">
-                                <span class="material-symbols-outlined text-on-primary text-[28px]">qr_code_scanner</span>
-                            </div>
-                            <div class="flex-1 hidden md:block"></div>
-                        </div>
-                        <!-- Step 4 -->
-                        <div class="flex flex-col md:flex-row items-start gap-6 md:gap-12 fade-up md:pt-12">
-                            <div class="flex-1 hidden md:block"></div>
-                            <div class="relative z-10 w-16 h-16 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/20 shrink-0 mt-2 transform transition-transform duration-500 hover:scale-110">
-                                <span class="material-symbols-outlined text-on-primary text-[28px]">payments</span>
-                            </div>
-                            <div class="flex-1 text-center md:text-left w-full max-w-2xl">
-                                <span class="font-label-sm text-label-sm text-primary font-bold tracking-widest">STEP 04</span>
-                                <h3 class="font-headline-md text-headline-md text-on-surface mt-2 mb-6">Choose how you pay</h3>
-                                
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <!-- Option 1 -->
-                                    <div class="bg-white border border-[#e0dcd6] rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow duration-300 fade-up" style="animation-delay: 100ms;">
-                                        <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-3 mx-auto md:mx-0">
-                                            <span class="material-symbols-outlined text-primary text-[20px]">credit_card</span>
-                                        </div>
-                                        <h4 class="font-bold text-on-surface mb-1">Pay Per Print Job</h4>
-                                        <p class="text-sm text-on-surface-variant mb-4">Pay only for the current print job.</p>
-                                        <span class="inline-block px-3 py-1.5 bg-surface-container text-xs font-semibold text-on-surface-variant rounded-md">Best for occasional printing</span>
-                                    </div>
-                                    
-                                    <!-- Option 2 -->
-                                    <div class="bg-white border border-primary/30 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow duration-300 relative overflow-hidden fade-up" style="animation-delay: 200ms;">
-                                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-primary/5 rounded-full blur-xl pointer-events-none"></div>
-                                        <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-3 mx-auto md:mx-0">
-                                            <span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span>
-                                        </div>
-                                        <h4 class="font-bold text-on-surface mb-1">Recharge Wallet</h4>
-                                        <p class="text-sm text-on-surface-variant mb-4">Add balance once and use it across multiple print jobs.</p>
-                                        <span class="inline-block px-3 py-1.5 bg-primary/10 text-xs font-semibold text-primary rounded-md">Best for frequent printing</span>
-                                    </div>
-                                </div>
-                                <div class="mt-6 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-2 text-primary font-semibold text-sm animate-pulse bg-primary/5 px-4 py-3 rounded-xl border border-primary/10">
-                                    <span class="material-symbols-outlined text-[20px]">bolt</span>
-                                    <span>Recharge once &rarr; Print multiple times</span>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Step 5 -->
-                        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-12 fade-up md:pt-12">
-                            <div class="flex-1 text-center md:text-right">
-                                <span class="font-label-sm text-label-sm text-primary font-bold tracking-widest">STEP 05</span>
-                                <h3 class="font-headline-md text-headline-md text-on-surface mt-2 mb-2">Collect your print</h3>
-                                <p class="font-body-md text-body-md text-on-surface-variant">Complete your print and collect your documents directly from the PrinKii kiosk.</p>
-                            </div>
-                            <div class="relative z-10 w-16 h-16 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/20 shrink-0 transform transition-transform duration-500 hover:scale-110">
-                                <span class="material-symbols-outlined text-on-primary text-[28px]">file_download</span>
-                            </div>
-                            <div class="flex-1 hidden md:block"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Product Showcase / Meet Prinkii -->
-        <section class="py-xl bg-surface relative overflow-hidden" id="product-showcase">
-            <div
-                class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-container-low pointer-events-none">
-            </div>
-            <div class="max-w-container-max mx-auto px-gutter relative z-10 fade-up visible">
-                <div class="text-center mb-16">
-                    <h2 class="text-on-surface mb-4 tracking-tight typewriter-scroll-fx"
-                        style="color: rgb(24, 24, 27); font-size: clamp(48px, 5vw, 60px); font-weight: 800;">Meet <span
-                            class="text-primary">Prinkii.</span></h2>
-                    <p class="font-body-lg text-body-lg max-w-2xl mx-auto" style="color: rgb(113, 113, 122);">Engineered
-                        for reliability and ease of use in high-traffic environments.</p>
-                </div>
-                <div class="flex flex-col lg:flex-row items-center justify-center gap-xl" style="zoom: 0.7;">
-                    <div class="relative">
-                       <img alt="Prinkii Kiosk Front"
-                            class="w-full max-w-md scale-85 drop-shadow-xl rounded-xl object-contain"
-                            src="images/front.png">
-                        <!-- Callout 1 -->
-                        <div
-                            class="absolute top-[15%] -left-12 lg:-left-24 glass-card p-4 rounded-lg shadow-lg flex items-center gap-3">
-                            <span class="material-symbols-outlined text-primary">schedule</span>
-                            <span class="font-label-md text-label-md text-on-surface font-semibold">24x7
-                                Accessible</span>
-                        </div>
-                        <!-- Callout 2 -->
-                        <div
-                            class="absolute top-[45%] -right-12 lg:-right-24 glass-card p-4 rounded-lg shadow-lg flex items-center gap-3">
-                            <span class="font-label-md text-label-md text-on-surface font-semibold">Instant Print</span>
-                            <span class="material-symbols-outlined text-primary">print</span>
-                        </div>
-                        <!-- Callout 3 -->
-                        <div
-                            class="absolute bottom-[25%] -left-8 lg:-left-16 glass-card p-4 rounded-lg shadow-lg flex items-center gap-3">
-                            <span class="material-symbols-outlined text-primary">lock</span>
-                            <span class="font-label-md text-label-md text-on-surface font-semibold">Secure Print
-                                Release</span>
-                        </div>
-                        <!-- Callout 4 -->
-                        <div
-                            class="absolute top-[80%] -right-16 lg:-right-24 glass-card p-4 rounded-lg shadow-lg flex items-center gap-3">
-                            <span class="material-symbols-outlined text-primary">wallet</span>
-                            <span class="font-label-md text-label-md text-on-surface font-semibold">Pay Once. Print
-                                Many times</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+        </div>
+    </div>
+</section>
 
     </main>
 
-    <!-- Contact Footer Section -->
-    <section class="py-xl bg-surface border-t border-outline-variant/30" id="contact">
-        <div class="max-w-container-max mx-auto px-gutter">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
-                <!-- Left Column: Info -->
-                <div class="space-y-8">
-                    <div>
-                        <h2 class="text-on-surface mb-4 tracking-tight typewriter-scroll-fx"
-                            style="color: rgb(24, 24, 27); font-size: clamp(48px, 5vw, 60px); font-weight: 800;">Contact
-                            <span class="text-primary">us.</span></h2>
-                        <p class="font-body-lg text-body-lg max-w-2xl mx-auto" style="color: rgb(113, 113, 122);">
-                            Have questions or want to bring Prinkii to your location? Send us a message and our team
-                            will get back to you shortly.
-                        </p>
-                    </div>
-                    <div class="space-y-4">
-                        <!-- Email Card -->
-                        <div
-                            class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/30">
-                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                                <span class="material-symbols-outlined text-primary">mail</span>
-                            </div>
-                            <div>
-                                <p class="font-label-md text-label-md text-on-surface font-bold">Email Us</p>
-                                <a href="mailto:contact@prinkii.com"
-                                    class="font-body-md text-body-md text-primary hover:underline">contact@prinkii.com</a>
-                            </div>
-                        </div>
-                        <!-- Company Card -->
-                        <div
-                            class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/30">
-                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                                <span class="material-symbols-outlined text-primary">location_on</span>
-                            </div>
-                            <div>
-                                <p class="font-label-md text-label-md text-on-surface font-bold">Company</p>
-                                <p class="font-body-md text-body-md text-on-surface-variant uppercase">ADANA SOLUTIONS
-                                    PRIVATE LIMITED</p>
-                            </div>
-                        </div>
-                    </div>
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a class="logo" href="./"><img src="images/logo-light.webp" width="520" height="128" alt="Prinkii Logo"></a>
+                    <p>Precision printing for the digital age. Scan, upload and collect from your nearest PrinKii kiosk.</p>
                 </div>
-                <!-- Right Column: Form -->
-                <div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/30 shadow-sm">
-                    <form class="grid grid-cols-1 md:grid-cols-2 gap-6" id="contact-form"
-                        action="https://formsubmit.co/ajax/contact@prinkii.com" method="POST">
-                        <div class="space-y-2">
-                            <label class="font-label-md text-label-md text-on-surface">First Name *</label>
-                            <input name="First Name" required
-                                class="w-full px-4 py-3 rounded-lg bg-surface-container-low border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                                placeholder="John" type="text">
-                        </div>
-                        <div class="space-y-2">
-                            <label class="font-label-md text-label-md text-on-surface">Last Name *</label>
-                            <input name="Last Name" required
-                                class="w-full px-4 py-3 rounded-lg bg-surface-container-low border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                                placeholder="Doe" type="text">
-                        </div>
-                        <div class="md:col-span-2 space-y-2">
-                            <label class="font-label-md text-label-md text-on-surface">Email Address *</label>
-                            <input name="Email" required
-                                class="w-full px-4 py-3 rounded-lg bg-surface-container-low border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                                placeholder="john@example.com" type="email">
-                        </div>
-                        <div class="md:col-span-2 space-y-2">
-                            <label class="font-label-md text-label-md text-on-surface">City *</label>
-                            <input name="City" required
-                                class="w-full px-4 py-3 rounded-lg bg-surface-container-low border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                                placeholder="New York / Mumbai" type="text">
-                        </div>
-                        <div class="md:col-span-2 space-y-2">
-                            <label class="font-label-md text-label-md text-on-surface">Message / Inquiry *</label>
-                            <textarea name="Message" required
-                                class="w-full px-4 py-3 rounded-lg bg-surface-container-low border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                                placeholder="How can we help you?" rows="4"></textarea>
-                        </div>
-                        <!-- Captcha Field -->
-                        <div class="md:col-span-2 space-y-2">
-                            <label class="font-label-md text-label-md text-on-surface">Security Check *</label>
-                            <div class="flex items-center gap-4">
-                                <div class="flex-1">
-                                    <div class="flex items-center gap-3 p-4 bg-surface-container-low rounded-lg border border-outline-variant">
-                                        <span class="material-symbols-outlined text-primary text-2xl">shield</span>
-                                        <span class="font-label-md text-on-surface" id="captcha-question"></span>
-                                    </div>
-                                </div>
-                                <div class="w-32">
-                                    <input id="captcha-input" name="captcha-answer" required
-                                        class="w-full px-4 py-3 rounded-lg bg-surface-container-low border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary transition-all text-center text-lg font-semibold"
-                                        placeholder="?" type="number" min="0" max="100">
-                                </div>
-                            </div>
-                            <p class="text-xs text-on-surface-variant">Please solve this simple math problem to verify you're human</p>
-                        </div>
-                        <div class="md:col-span-2 pt-4">
-                            <button id="contact-submit-btn"
-                                class="w-full bg-primary text-on-primary font-label-md text-label-md py-4 rounded-full font-bold hover:bg-primary-container transition-all flex items-center justify-center gap-2"
-                                type="submit">
-                                Send Message →
-                            </button>
-                        </div>
-                        <div class="md:col-span-2 hidden p-4 rounded-lg text-sm font-medium" id="form-success-msg">
-                        </div>
-                    </form>
+                <div>
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="demo.html">Try Kiosk Demo</a></li>
+                        <li><a href="download.html">Download App</a></li>
+                        <li><a href="#contact">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-use.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.instagram.com/prinkii.kiosk/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="py-xl bg-primary-fixed dark:bg-primary-container relative overflow-hidden">
-        <div
-            class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary to-transparent">
-        </div>
-        <div class="max-w-3xl mx-auto px-gutter text-center relative z-10 fade-up visible">
-            <h2 class="font-display-lg-mobile md:font-display-lg text-on-primary-fixed dark:text-on-primary mb-6">Ready
-                to print without the queue?</h2>
-            <p class="font-body-lg text-body-lg text-on-primary-fixed-variant dark:text-primary-fixed-dim mb-10">
-                Download the Prinkii app today and experience the future of self-service printing.</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a class="inline-flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md px-10 py-4 rounded-full font-bold hover:shadow-lg hover:-translate-y-0.5 transition-all w-full sm:w-auto"
-                    href="download.html">
-                    Download Now
-                </a>
+            <div class="footer-base">
+                <span>© 2026 Prinkii. All rights reserved.</span>
+                <span>ADANA SOLUTIONS PRIVATE LIMITED</span>
             </div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-on-surface dark:bg-inverse-surface w-full py-xl border-t border-outline/20">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-lg px-gutter max-w-container-max mx-auto text-left">
-            <div class="col-span-1 md:col-span-1 flex flex-col gap-4">
-                <span class="text-surface-container-lowest font-display-lg font-black tracking-tight">Prinkii</span>
-                <p class="font-body-sm text-body-sm text-surface-dim/70 mt-4">
-                    © 2026 Prinkii. All rights reserved. Precision printing for the digital age.
-                </p>
-            </div>
-            <div class="col-span-1 md:col-span-3 flex flex-wrap md:flex-nowrap gap-16 md:justify-end items-start mt-8 md:mt-0">
-                <div class="flex flex-col gap-4">
-                    <h4 class="text-surface-container-lowest font-label-lg font-bold mb-2">Navigation</h4>
-                    <a class="font-label-md text-label-md text-surface-dim/70 hover:text-surface-container-lowest transition-colors opacity-80 hover:opacity-100 hover:translate-x-1 transition-transform"
-                        href="about.html">About</a>
-                    <a class="font-label-md text-label-md text-surface-dim/70 hover:text-surface-container-lowest transition-colors opacity-80 hover:opacity-100 hover:translate-x-1 transition-transform"
-                        href="privacy-policy.html">Privacy Policy</a>
-                    <a class="font-label-md text-label-md text-surface-dim/70 hover:text-surface-container-lowest transition-colors opacity-80 hover:opacity-100 hover:translate-x-1 transition-transform"
-                        href="terms-of-use.html">Terms of Service</a>
-                    <a class="font-label-md text-label-md text-surface-dim/70 hover:text-surface-container-lowest transition-colors opacity-80 hover:opacity-100 hover:translate-x-1 transition-transform"
-                        href="#contact">Contact Support</a>
-                    <a class="font-label-md text-label-md text-surface-dim/70 hover:text-surface-container-lowest transition-colors opacity-80 hover:opacity-100 hover:translate-x-1 transition-transform"
-                        href="download.html">Download App</a>
-                </div>
-                <div class="flex flex-col gap-4">
-                    <h4 class="text-surface-container-lowest font-label-lg font-bold mb-2">Social</h4>
-                    <a class="font-label-md text-label-md text-surface-dim/70 hover:text-surface-container-lowest transition-colors opacity-80 hover:opacity-100 hover:translate-x-1 transition-transform"
-                        href="https://www.instagram.com/prinkii.kiosk/">Instagram</a>
-                    <a class="font-label-md text-label-md text-surface-dim/70 hover:text-surface-container-lowest transition-colors opacity-80 hover:opacity-100 hover:translate-x-1 transition-transform"
-                        href="#">LinkedIn</a>
-                    <a class="font-label-md text-label-md text-surface-dim/70 hover:text-surface-container-lowest transition-colors opacity-80 hover:opacity-100 hover:translate-x-1 transition-transform"
-                        href="#">Facebook</a>
-                    <a class="font-label-md text-label-md text-surface-dim/70 hover:text-surface-container-lowest transition-colors opacity-80 hover:opacity-100 hover:translate-x-1 transition-transform"
-                        href="#">X</a>
-                </div>
-            </div>
-        </div>
+        <div class="wordmark" aria-hidden="true">PrinKii</div>
     </footer>
-
-    <script>
-        // Intersection Observer for fade-up animations
-        document.addEventListener("DOMContentLoaded", () => {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            document.querySelectorAll('.fade-up').forEach((el) => {
-                observer.observe(el);
-            });
-
-            // Mobile menu toggle
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const menu = document.getElementById('mobile-menu');
-            if (menuBtn && menu) {
-                menuBtn.addEventListener('click', () => {
-                    menu.classList.toggle('hidden');
-                });
-            }
-
-            // Contact Form AJAX Handler with Captcha
-            const contactForm = document.getElementById('contact-form');
-            const successMsg = document.getElementById('form-success-msg');
-            const submitBtn = document.getElementById('contact-submit-btn');
-            const captchaQuestion = document.getElementById('captcha-question');
-            const captchaInput = document.getElementById('captcha-input');
-            
-            // Generate captcha
-            let captchaAnswer = 0;
-            function generateCaptcha() {
-                const num1 = Math.floor(Math.random() * 20) + 1;
-                const num2 = Math.floor(Math.random() * 20) + 1;
-                const operations = ['+', '-', '×'];
-                const operation = operations[Math.floor(Math.random() * operations.length)];
-                
-                captchaQuestion.textContent = `What is ${num1} ${operation} ${num2}?`;
-                
-                switch(operation) {
-                    case '+':
-                        captchaAnswer = num1 + num2;
-                        break;
-                    case '-':
-                        captchaAnswer = num1 - num2;
-                        break;
-                    case '×':
-                        captchaAnswer = num1 * num2;
-                        break;
-                }
-            }
-            
-            // Initialize captcha on page load
-            if (captchaQuestion) {
-                generateCaptcha();
-            }
-
-            if (contactForm && successMsg && submitBtn) {
-                contactForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    
-                    // Validate captcha first
-                    const userAnswer = parseInt(captchaInput.value);
-                    if (userAnswer !== captchaAnswer) {
-                        successMsg.classList.remove('hidden');
-                        successMsg.className = 'md:col-span-2 p-4 rounded-lg text-sm font-medium bg-red-50 text-red-800 border border-red-200';
-                        successMsg.innerHTML = '❌ Incorrect security answer. Please try again.';
-                        generateCaptcha(); // Generate new captcha
-                        captchaInput.value = ''; // Clear input
-                        return;
-                    }
-
-                    const originalText = submitBtn.innerHTML;
-                    submitBtn.innerHTML = 'Sending message...';
-                    submitBtn.disabled = true;
-                    submitBtn.style.opacity = '0.7';
-
-                    const formData = new FormData(contactForm);
-                    const data = {};
-                    formData.forEach((value, key) => { data[key] = value; });
-
-                    try {
-                        const response = await fetch('https://formsubmit.co/ajax/contact@prinkii.com', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Accept': 'application/json'
-                            },
-                            body: JSON.stringify(data)
-                        });
-
-                        if (response.ok) {
-                            successMsg.classList.remove('hidden');
-                            successMsg.className = 'md:col-span-2 p-4 rounded-lg text-sm font-medium bg-green-50 text-green-800 border border-green-200';
-                            successMsg.innerHTML = '✓ Thank you! Your message has been sent to contact@prinkii.com.';
-                            contactForm.reset();
-                            generateCaptcha(); // Generate new captcha for next submission
-                        } else {
-                            successMsg.classList.remove('hidden');
-                            successMsg.className = 'md:col-span-2 p-4 rounded-lg text-sm font-medium bg-green-50 text-green-800 border border-green-200';
-                            successMsg.innerHTML = '✓ Thank you! Your message has been submitted to contact@prinkii.com.';
-                            contactForm.reset();
-                            generateCaptcha(); // Generate new captcha
-                        }
-                    } catch (err) {
-                        successMsg.classList.remove('hidden');
-                        successMsg.className = 'md:col-span-2 p-4 rounded-lg text-sm font-medium bg-green-50 text-green-800 border border-green-200';
-                        successMsg.innerHTML = '✓ Thank you! Your message has been submitted to contact@prinkii.com.';
-                        contactForm.reset();
-                        generateCaptcha(); // Generate new captcha
-                    } finally {
-                        submitBtn.innerHTML = originalText;
-                        submitBtn.disabled = false;
-                        submitBtn.style.opacity = '1';
-                    }
-                });
-            }
-        });
-
-        // Typewriter Effect for Scroll Headings
-        const typeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !entry.target.dataset.typed) {
-                    entry.target.dataset.typed = 'true';
-                    const htmlContent = entry.target.dataset.originalHtml || entry.target.innerHTML;
-                    entry.target.dataset.originalHtml = htmlContent;
-                    entry.target.innerHTML = '';
-                    entry.target.style.opacity = '1';
-
-                    let i = 0;
-                    let isTag = false;
-                    function type() {
-                        if (i < htmlContent.length) {
-                            let char = htmlContent.charAt(i);
-                            if (char === '<') isTag = true;
-
-                            entry.target.innerHTML = htmlContent.substring(0, i + 1);
-                            i++;
-
-                            if (char === '>') isTag = false;
-
-                            if (isTag) {
-                                type();
-                            } else {
-                                setTimeout(type, 30);
-                            }
-                        }
-                    }
-                    setTimeout(type, 150); // slight delay before typing starts
-                }
-            });
-        }, { threshold: 0.2 });
-
-        document.querySelectorAll('.typewriter-scroll-fx').forEach((el) => {
-            el.dataset.originalHtml = el.innerHTML.trim();
-            el.innerHTML = '&nbsp;';
-            typeObserver.observe(el);
-        });
-
-        // Navigation Active State Highlight
-        const navLinks = document.querySelectorAll("nav a[href]");
-        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-        const sections = document.querySelectorAll("section[id]");
-        
-        function updateNavState(activeId) {
-            navLinks.forEach(link => {
-                const href = link.getAttribute("href");
-                if(!href) return;
-                const [linkPath, linkHash] = href.split('#');
-                const pathMatches = (linkPath === currentPath) || (!linkPath && currentPath === 'index.html') || (linkPath === '' && href.startsWith('#'));
-                
-                let isActive = false;
-                if (activeId && pathMatches && linkHash === activeId) {
-                    isActive = true; 
-                } else if (!activeId && pathMatches && !linkHash && (!linkPath || linkPath === currentPath)) {
-                    isActive = true;
-                }
-
-                if (isActive) {
-                    link.classList.add("text-primary", "font-bold", "[text-shadow:0_0_12px_rgba(10,115,232,0.8)]");
-                    link.classList.remove("text-on-surface-variant", "dark:text-surface-variant");
-                } else {
-                    link.classList.remove("text-primary", "font-bold", "[text-shadow:0_0_12px_rgba(10,115,232,0.8)]");
-                    link.classList.add("text-on-surface-variant", "dark:text-surface-variant");
-                }
-            });
-        }
-
-        if (sections.length > 0) {
-            const scrollObserver = new IntersectionObserver((entries) => {
-                let activeId = null;
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        activeId = entry.target.id;
-                    }
-                });
-                if (activeId) updateNavState(activeId);
-            }, { threshold: 0.3 });
-            
-            sections.forEach(sec => scrollObserver.observe(sec));
-        } else {
-            updateNavState(null);
-        }
-    </script>
 </body>
 
 </html>

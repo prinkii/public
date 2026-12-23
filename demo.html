@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>PrinKii Kiosk Demo | See How Self-Service Printing Works</title>
+    <meta name="description" content="Watch an interactive 3D demo of a PrinKii printing kiosk. See the phone and kiosk screens at every step, from upload and QR scan to collecting a print.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://prinkii.com/demo.html">
+    <meta name="author" content="PrinKii">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PrinKii">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://prinkii.com/demo.html">
+    <meta property="og:title" content="PrinKii Kiosk Demo | See How Self-Service Printing Works">
+    <meta property="og:description" content="Watch an interactive 3D demo of a PrinKii printing kiosk. See the phone and kiosk screens at every step, from upload and QR scan to collecting a print.">
+    <meta property="og:image" content="https://prinkii.com/images/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PrinKii self-service printing kiosk">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PrinKii Kiosk Demo | See How Self-Service Printing Works">
+    <meta name="twitter:description" content="Watch an interactive 3D demo of a PrinKii printing kiosk. See the phone and kiosk screens at every step, from upload and QR scan to collecting a print.">
+    <meta name="twitter:image" content="https://prinkii.com/images/og-image.jpg">
+    <meta name="twitter:image:alt" content="PrinKii self-service printing kiosk">
+    <meta name="theme-color" content="#06070c">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/icon-96.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://prinkii.com/#organization",
+   "name": "PrinKii",
+   "alternateName": "Prinkii",
+   "legalName": "ADANA SOLUTIONS PRIVATE LIMITED",
+   "url": "https://prinkii.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://prinkii.com/images/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "image": "https://prinkii.com/images/og-image.jpg",
+   "email": "contact@prinkii.com",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "contact@prinkii.com"
+   },
+   "sameAs": [
+    "https://www.instagram.com/prinkii.kiosk/",
+    "https://apps.apple.com/in/app/prinkii/id6761540998",
+    "https://play.google.com/store/apps/details?id=com.prinkii.mobile"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://prinkii.com/#website",
+   "url": "https://prinkii.com/",
+   "name": "PrinKii",
+   "alternateName": [
+    "Prinkii",
+    "PrinKii Kiosk"
+   ],
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://prinkii.com/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://prinkii.com/demo.html#webpage",
+   "url": "https://prinkii.com/demo.html",
+   "name": "PrinKii Kiosk Demo | See How Self-Service Printing Works",
+   "description": "Watch an interactive 3D demo of a PrinKii printing kiosk. See the phone and kiosk screens at every step, from upload and QR scan to collecting a print.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://prinkii.com/#website"
+   },
+   "about": {
+    "@id": "https://prinkii.com/#organization"
+   },
+   "primaryImageOfPage": "https://prinkii.com/images/og-image.jpg"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://prinkii.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Kiosk Demo",
+     "item": "https://prinkii.com/demo.html"
+    }
+   ]
+  }
+ ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=Sora:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="assets/site.css">
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+    </script>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+    <link rel="modulepreload" href="assets/screens.js">
+    <link rel="modulepreload" href="assets/kiosk3d.js">
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="assets/site.js" defer></script>
+    <script type="module" src="assets/demo.js" onerror="document.getElementById('demo-stage').classList.add('failed')"></script>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="nav">
+        <div class="wrap">
+            <nav class="nav-bar" aria-label="Main">
+                <a class="logo" href="./"><img src="images/logo-light.webp" width="520" height="128" alt="Prinkii Logo"></a>
+                <div class="nav-links">
+                <span class="nav-pill" aria-hidden="true"></span>
+                <a href="about.html">About</a>
+                <a href="./#how-it-works">How it works</a>
+                <a href="./#product-showcase">Features</a>
+                <a class="nav-new" href="demo.html" aria-current="page">Try Kiosk</a>
+                <a href="download.html">Download App</a>
+                <a href="./#contact">Contact</a>
+                </div>
+                <a class="btn btn-primary" href="download.html">Get Prinkii<svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <button id="mobile-menu-btn" class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+            </nav>
+            <div id="mobile-menu" class="mobile-menu">
+                <a href="about.html">About</a>
+                <a href="./#how-it-works">How it works</a>
+                <a href="./#product-showcase">Features</a>
+                <a class="nav-new" href="demo.html" aria-current="page">Try Kiosk</a>
+                <a href="download.html">Download App</a>
+                <a href="./#contact">Contact</a>
+                <a class="btn btn-primary" href="download.html">Get Prinkii<svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+<section class="demo dark">
+    <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+    <div class="demo-wrap">
+        <div class="demo-head">
+            <h1>See a print happen, <em class="grad">start to finish.</em></h1>
+            <p class="lead">Follow one person from walking up to walking away, with both screens in view.</p>
+        </div>
+        <div class="demo-grid">
+            <div class="panel phone-panel live" id="phone-panel">
+                <span class="panel-label"><i></i>Phone screen</span>
+                <div class="demo-phone"><canvas id="phone-canvas" role="img" aria-label="What the person sees on their phone at this step"></canvas></div>
+            </div>
+            <div class="demo-stage" id="demo-stage">
+                <span class="drag-hint" aria-hidden="true">Drag to look around</span>
+            </div>
+            <div class="panel kiosk-panel" id="kiosk-panel">
+                <span class="panel-label"><i></i>Kiosk screen</span>
+                <div class="demo-kiosk"><canvas id="kiosk-canvas" role="img" aria-label="What the kiosk shows at this step"></canvas></div>
+                <div class="demo-caption" aria-live="polite">
+                    <small id="step-count">Step 1 of 8</small>
+                    <p class="step-title" id="step-title">Walk up</p>
+                    <p id="step-text">No queue and no counter. Just walk up to the kiosk with your phone.</p>
+                </div>
+            </div>
+        </div>
+        <div class="demo-controls">
+            <button type="button" class="round" id="play" aria-label="Pause demo"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="timeline">
+                <div class="chapters" id="chapters"></div>
+                <input id="scrub" type="range" min="0" max="43" step="0.05" value="0" aria-label="Demo position">
+            </div>
+            <button type="button" class="round" id="replay" aria-label="Replay from the start"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/></svg></button>
+        </div>
+        <p class="demo-note">Illustrative demo. Actual screens may look slightly different.</p>
+    </div>
+</section>
+
+<section class="section transcript">
+    <div class="wrap">
+        <div class="head reveal">
+            <span class="eyebrow">Step by step</span>
+            <h2>What happens <em class="grad">at the kiosk</em></h2>
+        </div>
+        <ol class="transcript-list">
+            <li class="reveal"><h3>Walk up</h3><p>There is no counter and no queue. You walk up to the kiosk with your phone.</p></li>
+            <li class="reveal"><h3>Upload</h3><p>You pick a document in the PrinKii app or web app and upload it.</p></li>
+            <li class="reveal"><h3>Scan</h3><p>You scan the QR code on the kiosk screen, and your phone connects to that kiosk.</p></li>
+            <li class="reveal"><h3>Configure</h3><p>You choose colour mode, pages and number of copies on your phone.</p></li>
+            <li class="reveal"><h3>Pay</h3><p>You pay for the print job, or use your PrinKii wallet balance.</p></li>
+            <li class="reveal"><h3>Print</h3><p>The kiosk screen shows progress while your pages print.</p></li>
+            <li class="reveal"><h3>Collect</h3><p>You lift the flap and take your pages from the tray.</p></li>
+            <li class="reveal"><h3>Done</h3><p>You walk away with your print.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="wrap">
+        <div class="cta dark reveal">
+            <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="gridlines" aria-hidden="true"></div>
+            <h2>Ready to print <em class="grad">without the queue?</em></h2>
+            <p class="lead">Download the Prinkii app today and experience the future of self-service printing.</p>
+            <div class="btn-row" style="justify-content:center">
+                <a class="btn btn-primary" href="download.html">Download Now<svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn btn-ghost" href="https://app.prinkii.com/auth/sign-in" target="_blank" rel="noopener noreferrer">Use Web App</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a class="logo" href="./"><img src="images/logo-light.webp" width="520" height="128" alt="Prinkii Logo"></a>
+                    <p>Precision printing for the digital age. Scan, upload and collect from your nearest PrinKii kiosk.</p>
+                </div>
+                <div>
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="demo.html">Try Kiosk Demo</a></li>
+                        <li><a href="download.html">Download App</a></li>
+                        <li><a href="./#contact">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-use.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.instagram.com/prinkii.kiosk/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-base">
+                <span>© 2026 Prinkii. All rights reserved.</span>
+                <span>ADANA SOLUTIONS PRIVATE LIMITED</span>
+            </div>
+        </div>
+        <div class="wordmark" aria-hidden="true">PrinKii</div>
+    </footer>
+</body>
+
+</html>
