@@ -214,7 +214,7 @@ export function buildKiosk({ screenScale = 1 } = {}) {
 
     kiosk.userData = {
         flap, screen, head,
-        draw(phase, p, s) { drawKiosk(ctx, phase, p, s); screenTex.needsUpdate = true; },
+        draw(phase, p, s, o) { drawKiosk(ctx, phase, p, s, o); screenTex.needsUpdate = true; },
         // Named points used by the hotspots: position, outward normal, view that shows it best
         anchors: {
             access: { pos: new THREE.Vector3(.285, 1.67, .24), n: new THREE.Vector3(0, .33, .94), yaw: -.62, pitch: .1, zoom: 1.24, y: 1.12 },

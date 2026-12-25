@@ -85,7 +85,8 @@ prinkii-website/
 │   ├── kiosk3d.js      # 3D kiosk model and drag-to-rotate viewer
 │   ├── screens.js      # Phone and kiosk screen drawings
 │   ├── steps.js        # Animated screens in "How it works"
-│   └── demo.js         # "Try Kiosk" demo: person, timeline, camera
+│   ├── demo-app.js     # "Try Kiosk" demo: steps, choices and phone screen
+│   └── demo.js         # "Try Kiosk" demo: 3D person, camera and buttons
 ├── images/
 ├── robots.txt, sitemap.xml, site.webmanifest
 └── CNAME               # Custom domain configuration

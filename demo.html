@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>PrinKii Kiosk Demo | See How Self-Service Printing Works</title>
-    <meta name="description" content="Watch an interactive 3D demo of a PrinKii printing kiosk. See the phone and kiosk screens at every step, from upload and QR scan to collecting a print.">
+    <meta name="description" content="Try a PrinKii printing kiosk in an interactive 3D demo. Upload a document, scan the QR code, choose your settings, pay and collect your print.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://prinkii.com/demo.html">
     <meta name="author" content="PrinKii">
@@ -14,7 +14,7 @@
     <meta property="og:locale" content="en_IN">
     <meta property="og:url" content="https://prinkii.com/demo.html">
     <meta property="og:title" content="PrinKii Kiosk Demo | See How Self-Service Printing Works">
-    <meta property="og:description" content="Watch an interactive 3D demo of a PrinKii printing kiosk. See the phone and kiosk screens at every step, from upload and QR scan to collecting a print.">
+    <meta property="og:description" content="Try a PrinKii printing kiosk in an interactive 3D demo. Upload a document, scan the QR code, choose your settings, pay and collect your print.">
     <meta property="og:image" content="https://prinkii.com/images/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
     <meta property="og:image:alt" content="PrinKii self-service printing kiosk">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PrinKii Kiosk Demo | See How Self-Service Printing Works">
-    <meta name="twitter:description" content="Watch an interactive 3D demo of a PrinKii printing kiosk. See the phone and kiosk screens at every step, from upload and QR scan to collecting a print.">
+    <meta name="twitter:description" content="Try a PrinKii printing kiosk in an interactive 3D demo. Upload a document, scan the QR code, choose your settings, pay and collect your print.">
     <meta name="twitter:image" content="https://prinkii.com/images/og-image.jpg">
     <meta name="twitter:image:alt" content="PrinKii self-service printing kiosk">
     <meta name="theme-color" content="#06070c">
@@ -79,7 +79,7 @@
    "@id": "https://prinkii.com/demo.html#webpage",
    "url": "https://prinkii.com/demo.html",
    "name": "PrinKii Kiosk Demo | See How Self-Service Printing Works",
-   "description": "Watch an interactive 3D demo of a PrinKii printing kiosk. See the phone and kiosk screens at every step, from upload and QR scan to collecting a print.",
+   "description": "Try a PrinKii printing kiosk in an interactive 3D demo. Upload a document, scan the QR code, choose your settings, pay and collect your print.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://prinkii.com/#website"
@@ -165,13 +165,13 @@
     <div class="aurora" aria-hidden="true"><i></i><i></i></div>
     <div class="demo-wrap">
         <div class="demo-head">
-            <h1>See a print happen, <em class="grad">start to finish.</em></h1>
-            <p class="lead">Follow one person from walking up to walking away, with both screens in view.</p>
+            <h1>Try the kiosk <em class="grad">yourself.</em></h1>
+            <p class="lead">Press the buttons on the phone, or beside it, and watch the print happen.</p>
         </div>
         <div class="demo-grid">
             <div class="panel phone-panel live" id="phone-panel">
                 <span class="panel-label"><i></i>Phone screen</span>
-                <div class="demo-phone"><canvas id="phone-canvas" role="img" aria-label="What the person sees on their phone at this step"></canvas></div>
+                <div class="demo-phone"><canvas id="phone-canvas" role="img" aria-label="The PrinKii app on the phone at this step"></canvas><div class="taps" id="taps" aria-hidden="true"></div></div>
             </div>
             <div class="demo-stage" id="demo-stage">
                 <span class="drag-hint" aria-hidden="true">Drag to look around</span>
@@ -180,21 +180,19 @@
                 <span class="panel-label"><i></i>Kiosk screen</span>
                 <div class="demo-kiosk"><canvas id="kiosk-canvas" role="img" aria-label="What the kiosk shows at this step"></canvas></div>
                 <div class="demo-caption" aria-live="polite">
-                    <small id="step-count">Step 1 of 8</small>
-                    <p class="step-title" id="step-title">Walk up</p>
-                    <p id="step-text">No queue and no counter. Just walk up to the kiosk with your phone.</p>
+                    <small id="step-count">Step 1 of 9</small>
+                    <p class="step-title" id="step-title">Upload</p>
+                    <p id="step-text">Start on your phone. Press Upload document.</p>
                 </div>
+                <div class="actions" id="actions" role="group" aria-label="Your next action" tabindex="-1"></div>
             </div>
         </div>
         <div class="demo-controls">
-            <button type="button" class="round" id="play" aria-label="Pause demo"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="timeline">
-                <div class="chapters" id="chapters"></div>
-                <input id="scrub" type="range" min="0" max="43" step="0.05" value="0" aria-label="Demo position">
-            </div>
-            <button type="button" class="round" id="replay" aria-label="Replay from the start"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/></svg></button>
+            <button type="button" class="pill" id="auto" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play it for me</span></button>
+            <div class="chapters" id="chapters" role="group" aria-label="Demo steps"></div>
+            <button type="button" class="pill" id="replay"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.500h4.500"/></svg><span>Restart</span></button>
         </div>
-        <p class="demo-note">Illustrative demo. Actual screens may look slightly different.</p>
+        <p class="demo-note">Illustrative demo. Nothing is really uploaded or paid for, and actual screens may look slightly different.</p>
     </div>
 </section>
 
@@ -205,14 +203,14 @@
             <h2>What happens <em class="grad">at the kiosk</em></h2>
         </div>
         <ol class="transcript-list">
-            <li class="reveal"><h3>Walk up</h3><p>There is no counter and no queue. You walk up to the kiosk with your phone.</p></li>
-            <li class="reveal"><h3>Upload</h3><p>You pick a document in the PrinKii app or web app and upload it.</p></li>
-            <li class="reveal"><h3>Scan</h3><p>You scan the QR code on the kiosk screen, and your phone connects to that kiosk.</p></li>
-            <li class="reveal"><h3>Configure</h3><p>You choose colour mode, pages and number of copies on your phone.</p></li>
-            <li class="reveal"><h3>Pay</h3><p>You pay for the print job, or use your PrinKii wallet balance.</p></li>
+            <li class="reveal"><h3>Upload</h3><p>Press Upload document, choose a file in the Select Document window and it uploads.</p></li>
+            <li class="reveal"><h3>Walk up</h3><p>Walk to the kiosk and hold your phone up to its screen. There is no queue.</p></li>
+            <li class="reveal"><h3>Scan</h3><p>Press Scan to read the QR code. Your phone connects to that kiosk.</p></li>
+            <li class="reveal"><h3>Select</h3><p>Select which of your uploaded documents you want to print.</p></li>
+            <li class="reveal"><h3>Configure</h3><p>Choose black and white or colour, the number of copies and the pages.</p></li>
+            <li class="reveal"><h3>Pay</h3><p>Pay for this print job, or use your PrinKii wallet balance.</p></li>
             <li class="reveal"><h3>Print</h3><p>The kiosk screen shows progress while your pages print.</p></li>
-            <li class="reveal"><h3>Collect</h3><p>You lift the flap and take your pages from the tray.</p></li>
-            <li class="reveal"><h3>Done</h3><p>You walk away with your print.</p></li>
+            <li class="reveal"><h3>Collect</h3><p>Lift the flap, take your pages from the tray and go.</p></li>
         </ol>
     </div>
 </section>

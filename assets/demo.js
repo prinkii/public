@@ -1,34 +1,18 @@
-// "Try Kiosk" demo: one timeline drives the 3D scene, the phone screen and the kiosk screen.
-// Every pose is a pure function of time, so the demo can be paused and scrubbed freely.
+// "Try Kiosk" demo: the visitor presses the buttons and the 3D scene acts it out.
+// demo-app.js decides what happens next. Every pose here is a pure function of scene
+// time, which plays forward to the current step and then waits.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { PHONE, KIOSK, drawPhone, drawKiosk, sheet, loadArt, clamp, smooth } from './screens.js';
+import { PHONE, KIOSK, drawKiosk, sheet, loadArt, clamp, smooth } from './screens.js';
+import { STEPS, VIEWS, END, createApp, drawApp } from './demo-app.js';
 import { buildKiosk, createRenderer, studio, canvasTexture, autoQuality } from './kiosk3d.js';
 
 const $ = s => document.querySelector(s);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const mix = (a, b, t) => a + (b - a) * t;
 
-/* ---------- timeline ---------- */
-const PHASES = [
-    { dur: 5.5, on: 'phone', title: 'Walk up', text: 'No queue and no counter. Just walk up to the kiosk with your phone.' },
-    { dur: 5, on: 'phone', title: 'Upload', text: 'Pick a document in the PrinKii app and upload it from your phone.' },
-    { dur: 5.5, on: 'both', title: 'Scan', text: 'Scan the QR code on the kiosk screen to connect your phone to it.' },
-    { dur: 5.5, on: 'phone', title: 'Configure', text: 'Choose colour mode, copies and pages before you print.' },
-    { dur: 5, on: 'phone', title: 'Pay', text: 'Pay for this print job, or use the balance in your PrinKii wallet.' },
-    { dur: 6, on: 'kiosk', title: 'Print', text: 'The kiosk prints your document while you wait.' },
-    { dur: 5, on: 'kiosk', title: 'Collect', text: 'Lift the flap and take your pages from the tray.' },
-    { dur: 6, on: 'both', title: 'Done', text: 'That is it. Print in hand and on your way.' }
-];
-let sum = 0;
-PHASES.forEach(p => { p.start = sum; sum += p.dur; });
-const TOTAL = sum;
-const T = PHASES.map(p => p.start);
-const locate = t => {
-    let i = PHASES.length - 1;
-    while (t < PHASES[i].start) i--;
-    return [i, clamp((t - PHASES[i].start) / PHASES[i].dur)];
-};
+// Scene marks in seconds: print starts, collect starts, leaving starts
+const PRINT = 7.6, COLLECT = 13.2, LEAVE = 18.2;
 
 /* ---------- person ---------- */
 function buildPerson(phoneCanvas) {
@@ -234,9 +218,9 @@ function buildWorld(canvas, phoneCanvas) {
 
 // Camera moves: time, azimuth, elevation, distance, target y, target z
 const SHOTS = [
-    [0, 1.14, .15, 6.1, .95, 1.6], [1.6, 1.14, .15, 6.0, .95, 1.5], [T[1], 1.0, .14, 4.1, 1.05, .55], [T[2], 1.0, .12, 3.9, 1.12, .5], [T[2] + 1.4, .98, .2, 2.9, 1.34, .5],
-    [T[3], .98, .18, 3.1, 1.3, .5], [T[3] + 1.4, 1.02, .13, 3.8, 1.1, .5], [T[5], 1.0, .13, 3.8, 1.08, .5], [T[5] + 1.5, .86, .2, 2.7, 1.02, .42],
-    [T[6] + .8, .9, .18, 2.9, 1.02, .5], [T[7], 1.0, .14, 3.9, 1.0, .7], [T[7] + 1.8, 1.02, .14, 4.3, 1.0, .8], [TOTAL - .6, 1.12, .15, 6.0, .95, 1.6], [TOTAL, 1.14, .15, 6.1, .95, 1.6]
+    [0, 1.2, .13, 5.2, .98, 1.85], [3.4, 1.0, .14, 4.1, 1.05, .6], [5, .98, .2, 2.9, 1.34, .5], [5.3, .98, .2, 2.9, 1.34, .5],
+    [6.6, 1.0, .15, 3.5, 1.2, .5], [PRINT, 1.0, .13, 3.7, 1.08, .5], [PRINT + 1.5, .86, .2, 2.7, 1.02, .42], [COLLECT + .8, .9, .18, 2.9, 1.02, .5],
+    [LEAVE, 1.0, .14, 3.9, 1.0, .7], [LEAVE + 1.8, 1.02, .14, 4.3, 1.0, .8], [END - .4, 1.16, .15, 5.6, .95, 1.6], [END, 1.16, .15, 5.6, .95, 1.6]
 ];
 function shot(t) {
     let i = 0;
@@ -245,29 +229,31 @@ function shot(t) {
     return a.map((v, j) => mix(v, b[j], k));
 }
 
-const FAR = 4, STAND = .9;
-const eased = u => (u < .75 ? u : .75 + (u - .75) - (u - .75) ** 2 / .5) / .875;   // steady walk, soft stop
+const FAR = 3.2, STAND = .9, AWAY = 3.5;
+// Distance covered while walking: gentle start, steady middle, soft stop
+const stride = u => (u < .15 ? u * u / .3 : u < .75 ? u - .075 : .675 + (u - .75) - (u - .75) ** 2 / .5) / .8;
+const walking = u => smooth(u, 0, .16) * (1 - smooth(u, .84, 1));
 const PAPER_FLAT = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2 + .22, 0, 0));
 
-function poseWorld(world, t) {
+// t: scene time. s: real time, for breathing and other idle movement. scanning: show the beam
+function poseWorld(world, t, s, scanning) {
     const { person, kiosk, paper, beam } = world;
     const { g, left, right, phone } = person;
     const { flap } = kiosk.userData;
 
     // Walk in, turn round, walk out
-    const inU = clamp(t / 5), out0 = T[7] + 1.1, outU = clamp((t - out0) / (TOTAL - out0));
-    const outS = 1 - eased(1 - outU);
-    const z = t < T[7] ? mix(FAR, STAND, eased(inU)) : mix(STAND, FAR + .3, outS);
-    const dist = t < T[7] ? (FAR - STAND) * eased(inU) : (FAR + .3 - STAND) * outS;
-    const walk = t < T[7] ? 1 - smooth(inU, .86, 1) : smooth(outU, .01, .16);
-    const turn = smooth(t, T[7] + .1, T[7] + 1.7);
+    const leaving = t >= LEAVE, inU = clamp(t / 3.6), outU = clamp((t - LEAVE - 1.1) / (END - LEAVE - 1.1));
+    const z = leaving ? mix(STAND, AWAY, stride(outU)) : mix(FAR, STAND, stride(inU));
+    const dist = leaving ? (AWAY - STAND) * stride(outU) : (FAR - STAND) * stride(inU);
+    const walk = walking(leaving ? outU : inU);
+    const turn = smooth(t, LEAVE + .1, LEAVE + 1.7);
     g.position.set(.02 + Math.sin(turn * Math.PI) * .08, 0, z);
     g.rotation.y = Math.PI * (1 - turn);
 
-    const reach = smooth(t, T[6] + .3, T[6] + 1.3) - smooth(t, T[6] + 2.6, T[6] + 3.7);
-    const scan = smooth(t, T[2] + .2, T[2] + 1.2) - smooth(t, T[2] + 4.7, T[3] + .3);
-    const screenLook = smooth(t, T[4] + 4, T[5] + .4) - smooth(t, T[6], T[6] + .4);
-    const usePhone = 1 - smooth(t, T[4] + 4.2, T[5] + .3);
+    const reach = smooth(t, COLLECT + .3, COLLECT + 1.3) - smooth(t, COLLECT + 2.6, COLLECT + 3.7);
+    const scan = smooth(t, 3.7, 5) - smooth(t, 5.3, 6.2);
+    const screenLook = smooth(t, 7, 7.8) - smooth(t, COLLECT, COLLECT + .4);
+    const usePhone = 1 - smooth(t, 6.9, 7.7);
     const swing = Math.sin(dist / 1.28 * Math.PI * 2);
 
     // Left hand holds the phone: reading, scanning, or at the side
@@ -277,40 +263,40 @@ function poseWorld(world, t) {
 
     // Right hand: swings, taps the phone, takes the paper, then carries it
     right.target.set(-.25, .82, .03 + swing * .22 * walk);
-    const busy = Math.max(smooth(t, T[1] - .3, T[1] + .5) - smooth(t, T[2] - .1, T[2] + .5), smooth(t, T[3] + .1, T[3] + .8) - smooth(t, T[4] + 3.4, T[4] + 4.2));
-    const jab = Math.pow(Math.max(0, Math.sin(t * 3.6)), 6);
-    right.target.lerp(V(.035, 1.15 + Math.sin(t * 1.3) * .012, .285 + jab * .022), busy);
+    const busy = 1 - smooth(t, 0, .5) + smooth(t, 6, 6.6) - smooth(t, 6.7, 7.3);
+    const jab = Math.pow(Math.max(0, Math.sin(s * 3)), 8);
+    right.target.lerp(V(.035, 1.15 + Math.sin(s * 1.3) * .012, .285 + jab * .022), busy);
 
     const lean = reach * .5;
     person.pose({
-        lean, dist, w: walk, breathe: Math.sin(t * 1.9),
-        nod: mix(mix(.08, .42, usePhone * (1 - scan)), .1, scan) * (1 - screenLook) + reach * .12 + smooth(t, T[7], T[7] + 1) * .12,
+        lean, dist, w: walk, breathe: Math.sin(s * 1.9),
+        nod: mix(mix(.08, .42, usePhone * (1 - scan)), .1, scan) * (1 - screenLook) + reach * .12 + smooth(t, LEAVE, LEAVE + 1) * .12,
         look: -Math.sin(turn * Math.PI) * .25
     });
     g.updateMatrixWorld(true);
 
     // Paper: slides out under the flap, is pulled free, then carried
-    const printed = clamp((t - T[5] - .4) / 5);
+    const printed = clamp((t - PRINT - .4) / 5);
     const steps = (Math.floor(printed * 4) + smooth(printed * 4 % 1, 0, .7)) / 4;
     const slide = printed >= 1 ? 1 : steps;
     const trayPos = V(0, mix(.862, .832, slide), mix(.13, .3, slide));
-    const grab = smooth(t, T[6] + 1.3, T[6] + 1.5), pull = smooth(t, T[6] + 1.6, T[6] + 3.6);
+    const grab = smooth(t, COLLECT + 1.3, COLLECT + 1.5), pull = smooth(t, COLLECT + 1.6, COLLECT + 3.6);
     const edge = trayPos.clone().add(V(.06, -.028, .13));      // front edge the hand takes hold of
     const carry = V(-.12, 1.12, .33);
     if (reach > 0 || pull > 0) {
         const local = g.worldToLocal(edge.clone());
-        right.target.lerp(local, smooth(t, T[6] + .3, T[6] + 1.3));
+        right.target.lerp(local, smooth(t, COLLECT + .3, COLLECT + 1.3));
         right.target.lerp(carry, pull);
     }
-    if (t >= T[7]) right.target.copy(carry).add(V(0, Math.sin(dist * 9) * .006 * walk, 0));
-    if (reach > 0 || pull > 0 || t >= T[7]) {
+    if (t >= LEAVE) right.target.copy(carry).add(V(0, Math.sin(dist * 9) * .006 * walk, 0));
+    if (reach > 0 || pull > 0 || t >= LEAVE) {
         person.pose({
-            lean, dist, w: walk, breathe: Math.sin(t * 1.9),
-            nod: .1 + reach * .3 + pull * .22 * (1 - smooth(t, T[7] + 1.6, T[7] + 2.6)), look: 0
+            lean, dist, w: walk, breathe: Math.sin(s * 1.9),
+            nod: .1 + reach * .3 + pull * .22 * (1 - smooth(t, LEAVE + 1.6, LEAVE + 2.6)), look: 0
         });
         g.updateMatrixWorld(true);
     }
-    paper.visible = t > T[5] + .3;
+    paper.visible = t > PRINT + .3;
     paper.position.copy(trayPos);
     paper.quaternion.copy(PAPER_FLAT);
     if (grab > 0) {
@@ -322,7 +308,7 @@ function poseWorld(world, t) {
         paper.position.lerp(handPos.sub(grip), Math.max(grab, pull));
     }
 
-    flap.rotation.x = -(.42 * smooth(slide, 0, .3) * (t > T[5] ? 1 : 0) + .45 * smooth(t, T[6] + .5, T[6] + 1.3)) * (1 - smooth(t, T[6] + 2.9, T[6] + 3.7));
+    flap.rotation.x = -(.42 * smooth(slide, 0, .3) * (t > PRINT ? 1 : 0) + .45 * smooth(t, COLLECT + .5, COLLECT + 1.3)) * (1 - smooth(t, COLLECT + 2.9, COLLECT + 3.7));
 
     // Phone sits in the left hand, tilted to the eyes; upright while scanning
     const hold = left.hand.position;
@@ -330,18 +316,17 @@ function poseWorld(world, t) {
     phone.rotation.set(mix(mix(.35, -.95, usePhone), -.12, scan), Math.PI, 0, 'YXZ');
     phone.updateMatrixWorld(true);
 
-    const shine = scan * (1 - smooth(t, T[2] + 4, T[2] + 4.5));
-    beam.visible = shine > .6;
+    beam.visible = scanning;
     if (beam.visible) {
         const p = beam.geometry.attributes.position, o = phone.localToWorld(V(0, .06, -.006));
         p.setXYZ(0, o.x, o.y, o.z);
-        const s = .06;
-        [[-s, s], [s, s], [s, -s], [-s, -s]].forEach(([x, y], i) => {
+        const r = .06;
+        [[-r, r], [r, r], [r, -r], [-r, -r]].forEach(([x, y], i) => {
             const q = kiosk.userData.screen.localToWorld(V(x, y + .014, .002));
             p.setXYZ(i + 1, q.x, q.y, q.z);
         });
         p.needsUpdate = true;
-        beam.material.opacity = .12 + .08 * Math.sin(t * 9);
+        beam.material.opacity = .12 + .08 * Math.sin(s * 9);
     }
 }
 
@@ -354,52 +339,118 @@ async function start() {
     const pc = phoneCv.getContext('2d'), kc = kioskCv.getContext('2d');
     pc.scale(2, 2);
 
-    const chapters = $('#chapters'), playBtn = $('#play'), scrub = $('#scrub');
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let t = 0, playing = !calm, phase = -1, orbit = 0, orbitGoal = 0, drag = null, dirty = true, frame = 0, last = 0, visible = true, uploaded = 0, side = 0, shown = -1;
+    const app = createApp();
+    const panel = $('#actions'), taps = $('#taps'), autoBtn = $('#auto'), chapters = $('#chapters');
+    let orbit = 0, orbitGoal = 0, drag = null, dirty = true, frame = 0, last = 0, visible = true, uploaded = 0, side = 0;
+    let shownRev = -1, sceneRev = -1, zones = [], zoneKey = '';
 
-    PHASES.forEach((p, i) => {
+    /* Buttons: the same actions appear on the phone itself and in the panel beside it */
+    const press = (id, byVisitor) => {
+        if (byVisitor) setAuto(false);
+        const z = zones.find(q => q.id === id);
+        if (!app.act(id)) return;
+        app.ripple = z ? { x: z.x + z.w / 2, y: z.y + z.h / 2, at: performance.now() / 1000 } : null;
+        dirty = true;
+    };
+    const setAuto = v => {
+        app.auto = v;
+        autoBtn.setAttribute('aria-pressed', v);
+        autoBtn.querySelector('span').textContent = v ? 'Stop auto play' : 'Play it for me';
+    };
+    [panel, taps].forEach(el => el.addEventListener('click', e => {
+        const b = e.target.closest('[data-act]');
+        if (b) press(b.dataset.act, true);
+    }));
+    autoBtn.addEventListener('click', () => {
+        if (!app.auto && app.view === 'done') app.restart();
+        setAuto(!app.auto);
+    });
+    $('#replay').addEventListener('click', () => { setAuto(false); app.restart(); dirty = true; });
+
+    STEPS.forEach((name, i) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.innerHTML = `<i><s></s></i><span>${i + 1}. ${p.title}</span>`;
-        b.style.flexGrow = p.dur;
-        b.addEventListener('click', () => seek(p.start + .01));
+        b.innerHTML = `<i></i><span>${i + 1}. ${name}</span>`;
+        b.setAttribute('aria-label', `Go to step ${i + 1}, ${name}`);
+        b.addEventListener('click', () => { setAuto(false); app.jump(i); dirty = true; });
         chapters.append(b);
     });
     const marks = [...chapters.children];
-    scrub.max = TOTAL;
 
-    const setPlaying = v => {
-        playing = v;
-        playBtn.classList.toggle('paused', !v);
-        playBtn.setAttribute('aria-label', v ? 'Pause demo' : 'Play demo');
+    const make = a => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.act = a.id;
+        b.className = 'act' + (a.main ? ' main' : '') + (a.row ? ' row' : '') + (a.on ? ' on' : '');
+        b.disabled = !!a.off;
+        if (a.name) b.setAttribute('aria-label', a.name);
+        if (a.on !== undefined) b.setAttribute('aria-pressed', a.on);
+        const t = document.createElement('span');
+        t.textContent = a.label;
+        b.append(t);
+        if (a.note) { const n = document.createElement('small'); n.textContent = a.note; b.append(n); }
+        return b;
     };
-    const seek = v => { t = clamp(v, 0, TOTAL); dirty = true; };
-    playBtn.addEventListener('click', () => { if (!playing && t >= TOTAL) seek(0); setPlaying(!playing); });
-    $('#replay').addEventListener('click', () => { seek(0); setPlaying(true); });
-    scrub.addEventListener('input', () => seek(+scrub.value));
-    setPlaying(playing);
-
-    // 2D screens and captions work even if WebGL does not
-    function paint(s) {
-        const [i, p] = locate(t);
-        drawPhone(pc, i, p, s);
-        drawKiosk(kc, i, p, s);
-        if (i !== phase) {
-            phase = i;
-            $('#step-count').textContent = `Step ${i + 1} of ${PHASES.length}`;
-            $('#step-title').textContent = PHASES[i].title;
-            $('#step-text').textContent = PHASES[i].text;
-            $('#phone-panel').classList.toggle('live', PHASES[i].on !== 'kiosk');
-            $('#kiosk-panel').classList.toggle('live', PHASES[i].on !== 'phone');
-        }
-        marks.forEach((m, k) => {
-            m.style.setProperty('--p', k < i ? 1 : k === i ? p : 0);
-            m.classList.toggle('on', k === i);
+    function renderPanel() {
+        const held = panel.contains(document.activeElement) ? document.activeElement.dataset.act || 'x' : null;
+        const list = app.actions(), groups = {};
+        panel.replaceChildren();
+        list.forEach(a => {
+            if (!a.group) { panel.append(make(a)); return; }
+            if (!groups[a.group]) {
+                const box = document.createElement('div');
+                box.className = 'act-group';
+                box.setAttribute('role', 'group');
+                box.setAttribute('aria-label', a.group);
+                box.innerHTML = `<b>${a.group}</b>`;
+                panel.append(groups[a.group] = box);
+            }
+            if (a.value) { const v = document.createElement('output'); v.textContent = a.value; groups[a.group].append(v); }
+            groups[a.group].append(make(a));
         });
-        scrub.value = t;
-        scrub.setAttribute('aria-valuetext', `Step ${i + 1}: ${PHASES[i].title}`);
-        return [i, p];
+        if (!list.length) {
+            const w = document.createElement('p');
+            w.className = 'act-wait';
+            w.textContent = 'One moment…';
+            panel.append(w);
+        }
+        // Keep keyboard users where they were
+        if (held) (panel.querySelector(`[data-act="${held}"]:not(:disabled)`) || panel.querySelector('.main, .act:not(:disabled)') || panel).focus({ preventScroll: true });
+    }
+    function placeTaps() {
+        const key = JSON.stringify(zones);
+        if (key === zoneKey) return;
+        zoneKey = key;
+        taps.replaceChildren(...zones.map(z => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.tabIndex = -1;               // the panel holds the keyboard and screen reader version
+            b.dataset.act = z.id;
+            b.style.cssText = `left:${z.x / PHONE.w * 100}%;top:${z.y / PHONE.h * 100}%;width:${z.w / PHONE.w * 100}%;height:${z.h / PHONE.h * 100}%`;
+            return b;
+        }));
+    }
+
+    // Phone, kiosk screen, caption and buttons work even if WebGL does not
+    function paint(s) {
+        zones = drawApp(pc, app, s);
+        drawKiosk(kc, ...app.kiosk().slice(0, 2), s, app.kiosk()[2]);
+        placeTaps();
+        if (app.rev === shownRev) return;
+        shownRev = app.rev;
+        const v = VIEWS[app.view];
+        const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+        put($('#step-count'), `Step ${v.step + 1} of ${STEPS.length}`);
+        put($('#step-title'), STEPS[v.step]);
+        put($('#step-text'), v.text);
+        $('#phone-panel').classList.toggle('live', v.on !== 'kiosk');
+        $('#kiosk-panel').classList.toggle('live', v.on !== 'phone');
+        marks.forEach((m, k) => {
+            m.classList.toggle('past', k < v.step);
+            m.classList.toggle('on', k === v.step);
+            if (k === v.step) m.setAttribute('aria-current', 'step'); else m.removeAttribute('aria-current');
+        });
+        renderPanel();
     }
 
     let world = null, tune = () => {};
@@ -409,6 +460,7 @@ async function start() {
         stage.prepend(canvas);
         const resize = () => {
             const w = stage.clientWidth, h = stage.clientHeight;
+            if (!w || !h) return;
             world.renderer.setSize(w, h, false);
             world.camera.aspect = w / h;
             world.camera.updateProjectionMatrix();
@@ -432,32 +484,31 @@ async function start() {
 
     function tick(ms) {
         requestAnimationFrame(tick);
-        const s = ms / 1000, raw = s - last, dt = Math.min(.1, raw);
+        const s = ms / 1000, raw = s - last, dt = Math.min(.25, raw);   // stay close to real time on slow devices
         last = s;
         if (!visible || document.hidden) return;
-        if (playing) {
-            tune(raw);
-            t += dt;
-            if (t >= TOTAL) { t = TOTAL; setPlaying(false); }
-        }
-        const moving = Math.abs(orbitGoal - orbit) > .001;
-        if (!playing && !dirty && !moving && frame % 3) { frame++; return; }
+        tune(raw);
+        const auto = app.tick(dt);
+        if (auto === 'stop') setAuto(false); else if (auto) press(auto, false);
+
         // Page screens refresh at half rate. The small in-scene copies refresh far less
         // often, one at a time, because uploading textures is the slowest part of a frame.
         if (frame++ % 2 === 0 || dirty) {
-            const [i, p] = paint(s);
-            const turn = dirty || i !== shown ? 2 : s - uploaded > .16 ? (side = 1 - side) : -1;
+            paint(s);
+            const fresh = app.rev !== sceneRev;
+            const turn = fresh ? 2 : app.moving() && s - uploaded > .16 ? (side = 1 - side) : -1;
             if (world && turn >= 0) {
-                if (turn !== 1) world.kiosk.userData.draw(i, p, s);
+                const [i, p, o] = app.kiosk();
+                if (turn !== 1) world.kiosk.userData.draw(i, p, s, o);
                 if (turn !== 0) world.person.syncPhone();
-                uploaded = s; shown = i;
+                uploaded = s; sceneRev = app.rev;
             }
         }
         dirty = false;
         if (!world) return;
         orbit += (orbitGoal - orbit) * (1 - Math.exp(-dt * 8));
-        poseWorld(world, t);
-        const [, az, el, dist, y, z] = shot(t), { camera } = world;
+        poseWorld(world, app.t, s, app.view === 'scanning');
+        const [, az, el, dist, y, z] = shot(app.t), { camera } = world;
         const d = dist * Math.max(1, 1.2 / camera.aspect), a = az + orbit;
         camera.position.set(Math.sin(a) * Math.cos(el) * d, y + Math.sin(el) * d, z + Math.cos(a) * Math.cos(el) * d);
         camera.lookAt(0, y, z);
@@ -465,6 +516,5 @@ async function start() {
     }
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe($('.demo'));
     requestAnimationFrame(ms => { last = ms / 1000; tick(ms); });
-    window.prinkiiDemo = { seek, pause: () => setPlaying(false), TOTAL };
 }
 start();

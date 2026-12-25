@@ -43,7 +43,7 @@ export function logo(c, img, cx, cy, w) {
     if (img) { const h = w * img.height / img.width; c.drawImage(img, cx - w / 2, cy - h / 2, w, h); }
     else text(c, 'PrinKii', cx, cy, w * .24, img === art.light ? '#fff' : INK, 700, SORA, 'center');
 }
-function line(c, pts, color, lw) {
+export function line(c, pts, color, lw) {
     c.beginPath();
     pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
     c.strokeStyle = color; c.lineWidth = lw; c.lineCap = c.lineJoin = 'round';
@@ -55,7 +55,7 @@ export function tick(c, x, y, r, p = 1, color = GREEN) {
     c.beginPath(); c.arc(x, y, s, 0, 7); c.fillStyle = color; c.fill();
     line(c, [[x - s * .4, y + s * .02], [x - s * .1, y + s * .32], [x + s * .42, y - s * .28]], '#fff', s * .17);
 }
-function ring(c, x, y, r, p, lw, track, color) {
+export function ring(c, x, y, r, p, lw, track, color) {
     c.lineWidth = lw; c.lineCap = 'round';
     c.beginPath(); c.arc(x, y, r, 0, 7); c.strokeStyle = track; c.stroke();
     if (p > 0) { c.beginPath(); c.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p); c.strokeStyle = color; c.stroke(); }
@@ -132,18 +132,22 @@ function kioskTitle(c, title, sub) {
     text(c, title, KIOSK.w / 2, 560, 52, INK, 700, SORA, 'center');
     text(c, sub, KIOSK.w / 2, 624, 28, GREY, 500, INTER, 'center');
 }
-export function drawKiosk(c, phase = 0, p = 0, s = 0) {
+// o: optional details of a real choice { file, note, pages, colour, copies }
+export function drawKiosk(c, phase = 0, p = 0, s = 0, o = null) {
     const x = KIOSK.w / 2;
     kioskFrame(c);
     if (phase <= 1 || (phase === 2 && p < .72) || (phase === 7 && p > .6)) return kioskIdle(c, s);
     if (phase === 2) {
         tick(c, x, 350, 100, (p - .72) / .12);
-        kioskTitle(c, 'Phone connected', 'College_Assignment.pdf');
+        kioskTitle(c, 'Phone connected', o?.note ?? 'College_Assignment.pdf');
     } else if (phase === 3) {
+        c.save();
+        if (o && o.colour !== 'Colour') c.filter = 'grayscale(1)';
         sheet(c, 170, 220, 270, 372);
+        c.restore();
         text(c, 'Choose your settings', 510, 250, 42, INK, 700, SORA);
         text(c, 'on your phone', 510, 300, 42, BLUE, 700, SORA);
-        [['Pages', 'All'], ['Colour mode', p > .3 ? 'Colour' : 'B & W'], ['Copies', p > .6 ? '2' : '1']].forEach(([a, b], i) => {
+        [['Pages', o?.pages ?? 'All'], ['Colour mode', o?.colour ?? (p > .3 ? 'Colour' : 'B & W')], ['Copies', o?.copies ?? (p > .6 ? '2' : '1')]].forEach(([a, b], i) => {
             box(c, 510, 356 + i * 82, 400, 66, 18, '#fff');
             text(c, a, 536, 390 + i * 82, 26, GREY, 500);
             text(c, b, 884, 390 + i * 82, 28, INK, 700, SORA, 'right');
@@ -155,7 +159,7 @@ export function drawKiosk(c, phase = 0, p = 0, s = 0) {
             kioskTitle(c, 'Waiting for payment', 'Complete it on your phone');
         } else {
             tick(c, x, 350, 100, (p - .68) / .12);
-            kioskTitle(c, 'Payment received', 'Your print is starting');
+            kioskTitle(c, 'Payment received', o?.note ?? 'Your print is starting');
         }
     } else if (phase === 5) {
         const k = clamp(p / .9);
@@ -168,6 +172,7 @@ export function drawKiosk(c, phase = 0, p = 0, s = 0) {
         text(c, 'Printing…', x, 612, 48, INK, 700, SORA, 'center');
         bar(c, x - 240, 664, 480, 18, k);
         text(c, Math.round(k * 100) + '%', x + 268, 674, 24, GREY, 600);
+        if (o) text(c, o.file, x, 724, 24, GREY, 500, INTER, 'center');
     } else if (phase === 6) {
         tick(c, x, 300, 84, p / .1);
         text(c, 'Print ready', x, 452, 52, INK, 700, SORA, 'center');
@@ -175,6 +180,9 @@ export function drawKiosk(c, phase = 0, p = 0, s = 0) {
         const y = 616 + Math.sin(s * 5) * 14;
         line(c, [[x, y - 46], [x, y + 40]], BLUE, 14);
         line(c, [[x - 34, y + 8], [x, y + 42], [x + 34, y + 8]], BLUE, 14);
+    } else if (phase === 8) {
+        sheet(c, x - 82, 200, 164, 226);
+        kioskTitle(c, 'Select a document', 'Choose what to print on your phone');
     } else {
         text(c, 'Thank you!', x, 380, 78, INK, 700, SORA, 'center');
         text(c, 'See you at the next print.', x, 456, 32, GREY, 500, INTER, 'center');
