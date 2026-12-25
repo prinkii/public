@@ -368,7 +368,7 @@ h1 em, h2 em, .serif { font-family: var(--serif); font-weight: 400; font-style: 
 .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 6vw, 80px); align-items: start; }
 .contact-info { display: grid; gap: 22px; justify-items: start; }
 .info { display: flex; gap: 16px; align-items: center; width: 100%; padding: 18px; border-radius: var(--r-md); background: var(--white); border: 1px solid var(--line); }
-.info .tile { margin: 0; }
+.info .tile { margin: 0; flex: none; }
 .info small { display: block; color: var(--muted); font-size: 12px; }
 .info b { font-weight: 600; overflow-wrap: anywhere; }
 a.info { transition: translate .4s var(--ease), border-color .3s; }
