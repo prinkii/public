@@ -122,15 +122,6 @@
         }, 2400);
     }
 
-    /* Kiosk anatomy: link feature cards and hotspots */
-    const parts = $$('[data-point]');
-    const machine = $('.viewer-machine');
-    const pick = id => {
-        parts.forEach(p => p.classList.toggle('on', p.dataset.point === id));
-        machine.dispatchEvent(new CustomEvent('kiosk-focus', { detail: id }));
-    };
-    parts.forEach(p => ['pointerenter', 'focus', 'click'].forEach(ev => p.addEventListener(ev, () => pick(p.dataset.point))));
-
     /* 3D kiosks load only when they are about to be seen; a photo stands in if 3D is unavailable */
     const viewerIO = new IntersectionObserver(entries => entries.forEach(async e => {
         if (!e.isIntersecting) return;

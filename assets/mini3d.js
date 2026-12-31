@@ -117,6 +117,8 @@ export function buildMini() {
     const screen = add(kiosk, new THREE.PlaneGeometry(.068, .068 * 860 / 420), new THREE.MeshBasicMaterial({ map: canvasTexture(420, 860, drawTouch), toneMapped: false }), -.228, H - .184 * H, FZ + .0043, false);
     const mark = decal(kiosk, .384, .098, .193, H - .35 * H, FZ + .0008, 1200, c => logo(c, art.dark, 600, 153, 1180));
     mark.rotation.z = -Math.PI / 2;
+    // Unlit, so the brand colours stay true whatever the lighting
+    mark.material = new THREE.MeshBasicMaterial({ map: mark.material.map, transparent: true, toneMapped: false, color: 0xd4d4d4 });
 
     /* Service door on the right, with its lock near the front edge */
     const side = new THREE.Group();
@@ -155,7 +157,7 @@ export function buildMini() {
     add(rear, new THREE.BoxGeometry(.006, .004, .001), black, nx, py - .0085, .0068, false);
     [-1, 1].forEach(s => { add(rear, new THREE.CylinderGeometry(.0026, .0026, .001, 16), steel, nx, py + s * .0175, .0048, false).rotation.x = Math.PI / 2; });
 
-    kiosk.userData = { screen, anchors: {} };
+    kiosk.userData = { screen };
     return kiosk;
 }
 

@@ -214,14 +214,7 @@ export function buildKiosk({ screenScale = 1 } = {}) {
 
     kiosk.userData = {
         flap, screen, head,
-        draw(phase, p, s, o) { drawKiosk(ctx, phase, p, s, o); screenTex.needsUpdate = true; },
-        // Named points used by the hotspots: position, outward normal, view that shows it best
-        anchors: {
-            access: { pos: new THREE.Vector3(.285, 1.67, .24), n: new THREE.Vector3(0, .33, .94), yaw: -.62, pitch: .1, zoom: 1.24, y: 1.12 },
-            secure: { pos: new THREE.Vector3(-.085, 1.53, .275), n: new THREE.Vector3(0, .33, .94), yaw: .42, pitch: .16, zoom: 1.28, y: 1.12 },
-            instant: { pos: new THREE.Vector3(.12, .9, .37), n: new THREE.Vector3(0, 0, 1), yaw: .5, pitch: .1, zoom: 1.28, y: .95 },
-            wallet: { pos: new THREE.Vector3(.17, 1.153, .35), n: new THREE.Vector3(0, 0, 1), yaw: -.4, pitch: .05, zoom: 1.32, y: 1.05 }
-        }
+        draw(phase, p, s, o) { drawKiosk(ctx, phase, p, s, o); screenTex.needsUpdate = true; }
     };
     kiosk.userData.draw(0, 0, 0);
     return kiosk;
@@ -264,7 +257,6 @@ export function mountViewer(el, build = buildKiosk, view = FULL_VIEW) {
     glow.scale.setScalar(view.glow);
     scene.add(glow, ground);
 
-    const spots = [...el.querySelectorAll('[data-point]')].map(b => ({ b, a: kiosk.userData.anchors[b.dataset.point] }));
     const HOME = view.home;
     const now = { yaw: calm ? HOME : HOME - 2.4, pitch: view.pitch, zoom: 1, y: view.y };
     const goal = { yaw: HOME, pitch: view.pitch, zoom: 1, y: view.y };
@@ -298,15 +290,6 @@ export function mountViewer(el, build = buildKiosk, view = FULL_VIEW) {
     });
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hover = (e.clientX / innerWidth - .5); }, { passive: true });
 
-    el.addEventListener('kiosk-focus', e => {
-        const a = kiosk.userData.anchors[e.detail];
-        if (!a) return;
-        touched = true; vel = 0;
-        // Turn the short way round, however far the user has spun it
-        goal.yaw = a.yaw + Math.round((now.yaw - a.yaw) / (Math.PI * 2)) * Math.PI * 2;
-        goal.pitch = a.pitch; goal.zoom = a.zoom; goal.y = a.y;
-    });
-
     const resize = () => {
         w = el.clientWidth; h = el.clientHeight;
         if (!w || !h) return;
@@ -317,7 +300,6 @@ export function mountViewer(el, build = buildKiosk, view = FULL_VIEW) {
     new ResizeObserver(resize).observe(el);
     resize();
 
-    const v = new THREE.Vector3(), n = new THREE.Vector3(), toCam = new THREE.Vector3();
     let last = 0;
     const tune = autoQuality(renderer, resize);
     function render(ms) {
@@ -337,15 +319,6 @@ export function mountViewer(el, build = buildKiosk, view = FULL_VIEW) {
         camera.position.set(0, now.y + Math.sin(now.pitch) * dist, Math.cos(now.pitch) * dist);
         camera.lookAt(0, now.y, 0);
         renderer.render(scene, camera);
-
-        spots.forEach(({ b, a }) => {
-            v.copy(a.pos).applyMatrix4(kiosk.matrixWorld);
-            n.copy(a.n).transformDirection(kiosk.matrixWorld);
-            const facing = n.dot(toCam.copy(camera.position).sub(v).normalize()) > .2;
-            v.project(camera);
-            b.style.translate = `${(v.x * .5 + .5) * w}px ${(-v.y * .5 + .5) * h}px`;
-            b.classList.toggle('away', !facing);
-        });
     }
 
     let visible = false;
