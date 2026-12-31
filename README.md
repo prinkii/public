@@ -83,6 +83,7 @@ prinkii-website/
 │   ├── site.css        # All styling
 │   ├── site.js         # Navigation, scroll effects, contact form
 │   ├── kiosk3d.js      # 3D kiosk model and drag-to-rotate viewer
+│   ├── mini3d.js       # 3D mini PrinKii shown in the home page hero
 │   ├── screens.js      # Phone and kiosk screen drawings
 │   ├── steps.js        # Animated screens in "How it works"
 │   ├── demo-app.js     # "Try Kiosk" demo: steps, choices and phone screen

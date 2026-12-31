@@ -178,6 +178,7 @@
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
     <link rel="modulepreload" href="assets/screens.js">
     <link rel="modulepreload" href="assets/kiosk3d.js">
+    <link rel="modulepreload" href="assets/mini3d.js">
     <script>document.documentElement.classList.add('js')</script>
     <script src="assets/site.js" defer></script>
     <script type="module" src="assets/steps.js"></script>
@@ -234,8 +235,8 @@
                 <a class="btn btn-ghost" href="demo.html">Try the kiosk demo</a>
             </div>
         </div>
-        <div class="viewer viewer-hero" data-viewer data-fallback="images/kiosk-angle.webp" data-alt="PrinKii self-service printing kiosk">
-                <noscript><img src="images/kiosk-angle.webp" alt="PrinKii self-service printing kiosk"></noscript>
+        <div class="viewer viewer-hero" data-viewer="mini" data-fallback="images/kiosk-mini.webp" data-alt="mini PrinKii countertop printing kiosk">
+                <noscript><img src="images/kiosk-mini.webp" alt="mini PrinKii countertop printing kiosk"></noscript>
                 <span class="drag-hint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12c0-2.500 4-4.500 9-4.500s9 2 9 4.500-4 4.500-9 4.500"/><path d="m14.500 13.500-3 3 3 3"/></svg>Drag to rotate</span>
             </div>
     </div>

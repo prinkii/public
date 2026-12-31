@@ -165,7 +165,7 @@ h1 em, h2 em, .serif { font-family: var(--serif); font-weight: 400; font-style: 
 /* 3D kiosk viewer */
 .viewer { position: relative; touch-action: pan-y; }
 .viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s; cursor: grab; touch-action: pan-y; outline-offset: -6px; border-radius: 24px; }
-.viewer-hero canvas { -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+.viewer-hero canvas { -webkit-mask: linear-gradient(#000 84%, transparent), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(#000 84%, transparent), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .viewer.ready canvas { opacity: 1; }
 .viewer.dragging canvas { cursor: grabbing; }
 .viewer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

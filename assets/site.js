@@ -137,9 +137,10 @@
         const el = e.target;
         viewerIO.unobserve(el);
         try {
-            const [{ mountViewer }, { loadArt }] = await Promise.all([import('./kiosk3d.js'), import('./screens.js')]);
+            const mini = el.dataset.viewer === 'mini';
+            const [{ mountViewer }, { loadArt }, model] = await Promise.all([import('./kiosk3d.js'), import('./screens.js'), mini && import('./mini3d.js')]);
             await loadArt();
-            mountViewer(el);
+            if (mini) mountViewer(el, model.buildMini, model.MINI_VIEW); else mountViewer(el);
         } catch (err) {
             console.warn('3D kiosk unavailable, showing photo', err);
             const img = new Image();

@@ -228,19 +228,22 @@ export function buildKiosk({ screenScale = 1 } = {}) {
 }
 
 /* ---------- drag-to-rotate viewer ---------- */
-export function mountViewer(el) {
+// How the viewer frames a model: centre height, half height and half width to fit, starting angle, glow size
+const FULL_VIEW = { y: .85, tall: 1.12, wide: .62, home: -.5, pitch: .08, glow: 1, label: '3D model of the PrinKii kiosk. Drag, or use the arrow keys, to rotate it.' };
+
+export function mountViewer(el, build = buildKiosk, view = FULL_VIEW) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canvas = document.createElement('canvas');
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', '3D model of the PrinKii kiosk. Drag, or use the arrow keys, to rotate it.');
+    canvas.setAttribute('aria-label', view.label);
     const renderer = createRenderer(canvas);
     el.prepend(canvas);
 
     const scene = new THREE.Scene();
     studio(scene, renderer);
     const camera = new THREE.PerspectiveCamera(24, 1, .1, 30);
-    const kiosk = buildKiosk();
+    const kiosk = build();
     const pivot = new THREE.Group();
     pivot.add(kiosk);
     scene.add(pivot);
@@ -258,18 +261,19 @@ export function mountViewer(el) {
     }));
     glow.rotation.x = -Math.PI / 2;
     glow.position.y = -.004;
+    glow.scale.setScalar(view.glow);
     scene.add(glow, ground);
 
     const spots = [...el.querySelectorAll('[data-point]')].map(b => ({ b, a: kiosk.userData.anchors[b.dataset.point] }));
-    const HOME = -.5;
-    const now = { yaw: calm ? HOME : HOME - 2.4, pitch: .08, zoom: 1, y: .85 };
-    const goal = { yaw: HOME, pitch: .08, zoom: 1, y: .85 };
+    const HOME = view.home;
+    const now = { yaw: calm ? HOME : HOME - 2.4, pitch: view.pitch, zoom: 1, y: view.y };
+    const goal = { yaw: HOME, pitch: view.pitch, zoom: 1, y: view.y };
     let vel = 0, drag = null, touched = false, hover = 0, w = 0, h = 0;
 
     canvas.addEventListener('pointerdown', e => {
         drag = { x: e.clientX, y: e.clientY };
         touched = true; vel = 0;
-        goal.yaw = now.yaw; goal.zoom = 1; goal.y = .85;
+        goal.yaw = now.yaw; goal.zoom = 1; goal.y = view.y;
         canvas.setPointerCapture(e.pointerId);
         el.classList.add('dragging', 'used');
     });
@@ -329,7 +333,7 @@ export function mountViewer(el) {
         pivot.rotation.y = now.yaw + (drag || calm ? 0 : hover * .16);
 
         const tan = Math.tan(THREE.MathUtils.degToRad(12));
-        const dist = Math.max(1.12 / tan, .62 / (tan * camera.aspect)) / now.zoom;
+        const dist = Math.max(view.tall / tan, view.wide / (tan * camera.aspect)) / now.zoom;
         camera.position.set(0, now.y + Math.sin(now.pitch) * dist, Math.cos(now.pitch) * dist);
         camera.lookAt(0, now.y, 0);
         renderer.render(scene, camera);
