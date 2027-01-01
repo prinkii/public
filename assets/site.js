@@ -100,6 +100,25 @@
     }), { rootMargin: '0px 0px -8% 0px' });
     $$('.reveal').forEach(el => io.observe(el));
 
+    /* Launch price counts down from the regular price when it comes into view */
+    const price = $('[data-count-to]');
+    if (price && !calm) {
+        const { countFrom, countTo } = price.dataset;
+        const show = v => { price.textContent = '₹' + Math.round(v).toLocaleString('en-IN'); };
+        new IntersectionObserver(([e], io) => {
+            if (!e.isIntersecting) return;
+            io.disconnect();
+            let start;
+            const step = now => {
+                start ??= now;
+                const k = clamp((now - start) / 1400);
+                show(+countFrom + (countTo - countFrom) * (1 - (1 - k) ** 4));
+                if (k < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }, { threshold: .6 }).observe(price);
+    }
+
     /* Rotating headline word; the slot resizes so the line stays centred */
     const slot = $('.rotator');
     if (slot) slot.dataset.words.split(',').forEach(w => {
