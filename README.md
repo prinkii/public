@@ -1,5 +1,5 @@
-# Prinkii Website
-Official website for Prinkii - Self-service printing solution.
+# PrinKii Website
+Official website for PrinKii - Self-service printing solution.
 
 ## Domain
 **Custom Domain:** prinkii.com  
