@@ -94,6 +94,7 @@ prinkii-website/
 ```
 
 ## Notes
+- After changing anything in `assets/`, run `python tools/stamp-assets.py` before committing. It makes sure visitors get the new files straight away
 - When you add a page, add it to `sitemap.xml` and give it its own title, description and canonical link
 - The FAQ appears twice in `index.html`: on the page and in the JSON-LD block in `<head>`. Keep them the same
 - The CNAME file must be in the root directory for custom domain to work
